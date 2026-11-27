@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Modalities from '../components/Modalities.astro';
-import FaqAccordion from '../components/FaqAccordion';
 import EvHero from '../components/eventos/EvHero.astro';
+import EvPositioning from '../components/eventos/EvPositioning.astro';
 import EvCompare from '../components/eventos/EvCompare.astro';
 import EvJourney from '../components/eventos/EvJourney.astro';
 import EvAthlete from '../components/eventos/EvAthlete.astro';
@@ -11,13 +11,15 @@ import EvSizes from '../components/eventos/EvSizes.astro';
 import EvProof from '../components/eventos/EvProof.astro';
 import EvPricing from '../components/eventos/EvPricing.astro';
 import EvCta from '../components/eventos/EvCta.astro';
-import { faq } from '../data/eventos';
+import Faq from '../components/Faq.astro';
+import { faqSampleEventos } from '../data/faq';
 ---
 <Base
   title="Apex Eventos | Gestão de eventos automobilísticos"
   description="Organize inscrições, acompanhe vendas e gerencie a operação dos seus eventos automobilísticos com o Apex. Comece sem custo fixo."
 >
   <EvHero />
+  <EvPositioning />
   <EvCompare />
   <EvJourney />
   <EvAthlete />
@@ -27,23 +29,14 @@ import { faq } from '../data/eventos';
   <EvProof />
   <EvPricing />
 
-  <section class="faq section" id="faq" aria-labelledby="ev-faq-title">
-    <div class="wrap grid">
-      <h2 id="ev-faq-title" class="title">Perguntas frequentes</h2>
-      <FaqAccordion client:visible items={faq} />
-    </div>
-  </section>
+  <Faq items={faqSampleEventos} href="/perguntas-frequentes" titleId="ev-faq-title" />
 
   <EvCta />
 </Base>
 
 <style>
-  .faq { background: var(--color-gray-800); }
   /* Títulos das seções desta página: um pouco menores que na Home (até 48px, antes até 64px) */
   :global(main .title), :global(main .cta-title) { font-size: clamp(28px, 3.4vw, 48px); }
-  .grid { display: grid; gap: var(--spacing-2xl); align-items: start; }
-  @media (max-width: 599px) { .grid { gap: calc(var(--spacing-md) + 12px); } } /* Celular: 28px entre o título e as perguntas (16px + 12px) */
-  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1.6fr; gap: var(--spacing-4xl); } }
 </style>
 
 <script>

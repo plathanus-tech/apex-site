@@ -8,6 +8,7 @@ export const QUOTE_URL = '#demonstracao'; // pendente: destino real do pedido de
 export const nav = [
   { label: 'Eventos', href: '/eventos' },
   { label: 'Reservas', href: '/reservas' },
+  { label: 'Perguntas frequentes', href: '/perguntas-frequentes' },
 ];
 
 export const solutions = [
@@ -18,9 +19,9 @@ export const solutions = [
     cta: 'Conhecer Eventos', href: '/eventos', icon: 'flag',
   },
   {
-    id: 'reservas', kicker: 'Apex Reservas', title: 'Reserve a pista. Sem fila, sem planilha',
-    text: 'Gestão de reservas e da operação de kartódromos e estabelecimentos.',
-    value: 'Para kartódromos e estabelecimentos: administrar reservas e operação em um só lugar.',
+    id: 'reservas', kicker: 'Apex Reservas', title: 'Gerencie as reservas e a operação da sua pista',
+    text: 'Organize horários, categorias e disponibilidade em um só lugar.',
+    value: 'Para kartódromos e estabelecimentos que oferecem experiências de pilotagem.',
     cta: 'Conhecer Reservas', href: '/reservas', icon: 'event_available',
   },
 ];
@@ -34,11 +35,19 @@ export const whiteLabel = {
 
 // FICTÍCIO
 export const proof = {
-  placeholder: true,
-  // PLACEHOLDERS: textos temporários, substituir por depoimentos reais (fala, nome e empresa ou kartódromo de cada autor)
+  placeholder: true, // vale só para os números (stats)
+  // Depoimento real (os números abaixo ainda são de exemplo)
   testimonials: [
-    { solution: 'Apex Eventos', quote: '[Depoimento real de um organizador que usa o Apex Eventos para gerenciar seus eventos]', author: '[Nome do organizador]', role: '[Empresa ou kartódromo]' },
-    { solution: 'Apex Reservas', quote: '[Depoimento real de um cliente ou estabelecimento que usa o Apex Reservas]', author: '[Nome do cliente ou responsável]', role: '[Empresa ou kartódromo]' },
+    {
+      quote: [
+        'A Apex Hub facilitou todo o nosso processo de organização das competições, desde as inscrições dos pilotos até o controle dos pagamentos e da pontuação. Temos tudo o que precisamos em uma única plataforma, de forma simples, prática e organizada, evitando diversos transtornos para quem está à frente dos eventos.',
+        'O grande diferencial é ser um sistema simples de utilizar, mas totalmente funcional, além da excelente qualidade do atendimento e suporte da equipe. Com certeza recomendamos a Apex Hub. Na verdade, já recomendamos!',
+      ],
+      author: 'Lucian Brandalize',
+      role: 'Presidente do Kart Clube Pato Branco – PR',
+      image: '/images/depoimentos/lucian-brandalize.webp',
+      imageAlt: 'Lucian Brandalize sorrindo na pista, de macacão amarelo e azul, segurando a bandeira do Brasil',
+    },
   ],
   stats: [
     { value: 28, prefix: '', suffix: '', label: 'eventos realizados' },
@@ -51,13 +60,14 @@ export const network = {
   placeholder: true,
   // kind: 'evento' (link para a página do evento) · 'kartodromo' (link para o site, que pode ser white label ou próprio, e também permite reservar)
   items: [
+    // Eventos reais já encerrados (links ainda pendentes)
+    { name: 'Open do Brasileiro de Kart 2025', kind: 'evento', status: 'Evento encerrado', href: '#' },
+    { name: 'Copa Beto Carrero', kind: 'evento', status: 'Evento encerrado', href: '#' },
+    { name: 'Campeonato Paranaense de Kart 2026 - Pato Branco', kind: 'evento', status: 'Evento encerrado', href: '#' },
     // Evento real (o mesmo de /eventos): 1º JCI Kart Rental
     { name: '1º JCI Kart Rental', kind: 'evento', status: 'Evento ativo', href: 'https://www.apexhub.com.br/junior-kart-clube/events/1-jci-kart-rental' },
     { name: 'Track Day Exemplo', kind: 'evento', status: 'Evento ativo', href: '#' },
     { name: 'Kart Arena Exemplo', kind: 'kartodromo', status: 'Kartódromo', href: '#' },
-    { name: 'Endurance Exemplo', kind: 'evento', status: 'Evento encerrado', href: '#' },
-    { name: 'Desafio Exemplo de Kart', kind: 'evento', status: 'Evento ativo', href: '#' },
-    { name: 'Kartódromo Exemplo Sul', kind: 'kartodromo', status: 'Kartódromo', href: '#' },
   ],
 };
 
@@ -129,13 +139,4 @@ export const CONTACT_ENDPOINT = '';
 export const contactSolutions = [
   { value: 'eventos', title: 'Apex Eventos', icon: 'flag' },
   { value: 'reservas', title: 'Apex Reservas', icon: 'event_available' },
-];
-
-export const faq = [
-  { title: 'Para quais tipos de organizadores o Apex é indicado?', content: 'O Apex é voltado a organizadores de eventos automobilísticos e a kartódromos e estabelecimentos que trabalham com reservas.' },
-  { title: 'Quais modalidades são atendidas?', content: 'O Apex atende qualquer modalidade de automobilismo, como kart, track day e automobilismo virtual.' },
-  { title: 'Como funciona a personalização com a minha marca?', content: 'Organizadores e estabelecimentos oferecem páginas com a sua própria identidade visual (cor, logo e a imagem que você escolher). O seu público acessa a experiência da sua marca, não necessariamente uma página com a identidade do Apex.' },
-  { title: 'Posso contratar só uma das soluções?', content: 'Sim. O Apex Eventos e o Apex Reservas podem ser contratados separadamente ou em conjunto.' },
-  { title: 'Preciso ter um site para usar o Apex?', content: 'Não. Você pode usar a página do Apex com a sua marca (logo, cor e imagem), ter um site totalmente personalizado, desenvolvido sob orçamento, ou manter o seu próprio site, ao qual integramos o Apex. Nos três casos, o público consegue fazer a reserva.', link: { label: 'Falar sobre um site personalizado', href: '#demonstracao' } },
-  { title: 'Como solicitar uma demonstração?', content: 'Escolha a solução de interesse, preencha o formulário no fim desta página e fale com a nossa equipe.', link: { label: 'Ir para o formulário', href: '#demonstracao' } },
 ];

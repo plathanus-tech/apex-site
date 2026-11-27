@@ -8,17 +8,20 @@ import { proof } from '../data/site';
     <div class="quotes">
       {proof.testimonials.map((t) => (
         <figure class="quote" data-reveal>
-          <p class="who">{t.solution}</p>
-          <span class="mark" aria-hidden="true">“</span>
-          <blockquote>{t.quote}</blockquote>
-          <figcaption>
-            <span class="logo" aria-hidden="true">Logo</span>
-            <span class="by"><strong>{t.author}</strong><span>{t.role}</span></span>
-          </figcaption>
+          <img class="photo" src={t.image} alt={t.imageAlt} width="1024" height="653" loading="lazy" decoding="async" />
+          <div class="body">
+            <span class="mark" aria-hidden="true">“</span>
+            <blockquote>
+              {t.quote.map((p) => <p>{p}</p>)}
+            </blockquote>
+            <figcaption>
+              <span class="by"><strong>{t.author}</strong><span>{t.role}</span></span>
+            </figcaption>
+          </div>
         </figure>
       ))}
     </div>
-    <p class="placeholder-tag">Depoimentos de exemplo (placeholders)</p>
+    <p class="placeholder-tag">Números de exemplo (placeholders)</p>
 
     <dl class="stats">
       {proof.stats.map((s) => (
@@ -35,19 +38,24 @@ import { proof } from '../data/site';
   /* Seção clara (gray-50): título, números e rótulos escuros; os cards de depoimento mantêm o visual escuro */
   .proof { background: var(--color-gray-50); color: var(--color-gray-900);
     --scene-fg: var(--color-gray-900); --scene-fg-muted: var(--color-gray-600); --scene-line: var(--color-gray-200); }
-  .quotes { display: grid; gap: var(--spacing-lg); margin-top: var(--spacing-3xl); }
-  @media (min-width: 800px) { .quotes { grid-template-columns: 1fr 1fr; gap: var(--spacing-xl); } }
-  .quote { margin: 0; position: relative; display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-xl);
-    border: var(--border-width-thin) solid var(--scene-line); border-radius: var(--radius-card); background: var(--color-gray-800); color: var(--color-gray-50);
+  .quotes { display: grid; margin-top: var(--spacing-3xl); }
+  .quote { margin: 0; display: grid; overflow: hidden; border: var(--border-width-thin) solid var(--scene-line); border-radius: var(--radius-card);
+    background: var(--color-gray-800); color: var(--color-gray-50);
     --scene-fg: var(--color-gray-50); --scene-fg-muted: var(--color-gray-300); --scene-line: var(--color-gray-600); }
-  .who { margin: 0; display: inline-flex; align-items: center; gap: var(--spacing-sm); font: var(--site-kicker); letter-spacing: var(--site-kicker-tracking); text-transform: uppercase; color: var(--scene-fg-muted); }
-  .who::before { content: ''; width: var(--spacing-sm); height: var(--spacing-sm); border-radius: var(--radius-full); background: var(--color-brand-500); }
+  /* Foto do depoimento: preenche a coluna, com o rosto sempre à vista */
+  .photo { width: 100%; height: 100%; min-height: 260px; max-height: 420px; object-fit: cover; object-position: 55% 18%; display: block; }
+  .body { display: flex; flex-direction: column; gap: var(--spacing-lg); padding: clamp(var(--spacing-lg), 3vw, var(--spacing-2xl)); }
+  @media (min-width: 800px) {
+    .quote { grid-template-columns: 0.8fr 1.2fr; }
+    .photo { max-height: none; min-height: 100%; }
+  }
   .mark { font: var(--site-display); line-height: 0.6; height: var(--spacing-2xl); color: var(--color-brand-500); opacity: 0.6; }
-  blockquote { margin: 0; flex: 1; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); text-wrap: balance; }
-  figcaption { display: flex; align-items: center; gap: var(--spacing-md); padding-top: var(--spacing-lg); border-top: var(--border-width-thin) solid var(--scene-line); }
-  .logo { flex: none; width: var(--spacing-3xl); height: var(--spacing-3xl); border-radius: var(--radius-full); display: grid; place-items: center;
-    border: var(--border-width-thin) dashed var(--color-gray-500); color: var(--scene-fg-muted); font: var(--text-caption-s); letter-spacing: var(--text-caption-s-tracking); text-transform: uppercase; }
+  /* Texto do depoimento: corpo de leitura, com a linha limitada a ~60 caracteres */
+  blockquote { margin: 0; display: grid; gap: var(--spacing-md); max-width: 60ch; font: var(--site-lead); color: var(--scene-fg); }
+  blockquote p { margin: 0; }
+  figcaption { padding-top: var(--spacing-lg); border-top: var(--border-width-thin) solid var(--scene-line); }
   .by { display: grid; gap: var(--spacing-2xs); }
+  .by strong { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
   .by span { color: var(--scene-fg-muted); }
 
   .stats { margin: var(--spacing-3xl) 0 0; display: grid; gap: 0; }

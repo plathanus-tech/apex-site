@@ -1,0 +1,200 @@
+---
+import { positioning } from '../../data/eventos';
+const { title, subtitle, text, fronts, ecosystem, benefits } = positioning;
+const [evento, tecnica, desportiva] = fronts;
+// Pontos dos conectores do diagrama (em um quadro de 960 × 340): o centro da plataforma e a borda interna de cada público
+const HUB = { x: 480, y: 170 };
+const rows = [39, 170, 301];
+const lines = [
+  ...rows.map((y) => ({ x: 326, y })),
+  ...rows.map((y) => ({ x: 634, y })),
+];
+---
+<section class="po section" aria-labelledby="po-title">
+  <div class="wrap">
+    <header class="head" data-reveal>
+      <h2 id="po-title" class="title">{title}</h2>
+      <p class="sub">{subtitle}</p>
+      <p class="txt">{text}</p>
+    </header>
+
+    <!-- As três frentes: a gestão do evento (apoio, em claro) leva às gestões técnica e desportiva (os diferenciais, em destaque) -->
+    <div class="fronts">
+      <article class="front f-evento" data-reveal>
+                <span class="material-symbols-outlined big" aria-hidden="true">{evento.icon}</span>
+        <h3>{evento.title}</h3>
+        <ul class="items">
+          {evento.items.map((i) => (
+            <li><span class="chip"><span class="material-symbols-outlined" aria-hidden="true">{i.icon}</span></span><span>{i.label}</span></li>
+          ))}
+        </ul>
+      </article>
+
+      <div class="special" data-reveal>
+        <!-- Setas do fluxo 01 → 02 → 03 (decorativas) -->
+        <span class="flow flow-a material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+        <p class="tag">Especialização no automobilismo</p>
+        <div class="special-grid">
+          <span class="flow flow-b material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <article class="front f-tecnica">
+                        <span class="material-symbols-outlined big" aria-hidden="true">{tecnica.icon}</span>
+        <h3>{tecnica.title}</h3>
+            <ul class="items">
+              {tecnica.items.map((i) => (
+                <li><span class="chip"><span class="material-symbols-outlined" aria-hidden="true">{i.icon}</span></span><span>{i.label}</span></li>
+              ))}
+            </ul>
+          </article>
+          <article class="front f-desportiva">
+                        <span class="material-symbols-outlined big" aria-hidden="true">{desportiva.icon}</span>
+        <h3>{desportiva.title}</h3>
+            <ul class="items">
+              {desportiva.items.map((i) => (
+                <li><span class="chip"><span class="material-symbols-outlined" aria-hidden="true">{i.icon}</span></span><span>{i.label}</span></li>
+              ))}
+            </ul>
+          </article>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Ecossistema: a plataforma no centro, ligada aos seis públicos -->
+    <div class="eco" data-reveal>
+      <h3 class="eco-title">{ecosystem.title}</h3>
+      <div class="map">
+        <svg class="lines" viewBox="0 0 960 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          {lines.map((p) => (
+            <path d={`M${HUB.x},${HUB.y} C${(HUB.x + p.x) / 2},${HUB.y} ${(HUB.x + p.x) / 2},${p.y} ${p.x},${p.y}`} />
+          ))}
+        </svg>
+        <ul class="col left">
+          {ecosystem.left.map((n) => (
+            <li class="node"><span class="chip"><span class="material-symbols-outlined" aria-hidden="true">{n.icon}</span></span>{n.label}</li>
+          ))}
+        </ul>
+        <div class="hub" role="img" aria-label="Apex Hub">
+          <img src="/brand/logo-apex-branco.svg" alt="" width="1141" height="510" loading="lazy" decoding="async" />
+        </div>
+        <ul class="col right">
+          {ecosystem.right.map((n) => (
+            <li class="node"><span class="chip"><span class="material-symbols-outlined" aria-hidden="true">{n.icon}</span></span>{n.label}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <ul class="benefits" data-reveal>
+      {benefits.map((b) => (
+        <li><span class="material-symbols-outlined" aria-hidden="true">{b.icon}</span>{b.label}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Seção clara (gray-50): textos escuros e linhas claras só aqui dentro; as frentes de especialização são o bloco escuro */
+  .po { background: var(--color-gray-50); color: var(--color-gray-900);
+    --scene-fg: var(--color-gray-900); --scene-fg-muted: var(--color-gray-600); --scene-line: var(--color-gray-200); }
+  /* Desktop: o painel do Hero invade o topo desta seção (a primeira depois dele), então ela ganha esse espaço a mais em cima */
+  @media (min-width: 1000px) { .po { padding-top: calc(100px + var(--ev-overlap)); } }
+  .po .wrap { display: grid; gap: var(--spacing-3xl); }
+
+  .head { display: grid; gap: var(--spacing-md); }
+  /* Título e segundo nível em uma linha só no desktop; no celular quebram normalmente */
+  @media (min-width: 900px) { .head .title { text-wrap: nowrap; } .sub { text-wrap: nowrap; } }
+  .sub { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--scene-fg); }
+  .txt { margin: 0; font: var(--site-lead); color: var(--scene-fg-muted); max-width: 56ch; }
+
+  /* ── As três frentes ───────────────────────────────── */
+  .fronts { position: relative; display: grid; gap: var(--spacing-3xl); }
+  @media (min-width: 960px) { .fronts { grid-template-columns: 0.78fr 1.7fr; gap: var(--spacing-4xl); align-items: stretch; } }
+
+  .front { display: grid; align-content: start; gap: var(--spacing-md); }
+  .front h3 { margin: 0; font: var(--text-heading-4); letter-spacing: var(--text-heading-4-tracking); }
+  /* O ícone da frente ocupa o lugar do antigo número */
+  .big { color: var(--color-brand-500); font-size: var(--spacing-2xl); line-height: 1; }
+  .items { list-style: none; margin: var(--spacing-xs) 0 0; padding: 0; display: grid; gap: var(--spacing-sm); }
+  .items li { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-sm) 0; border-top: var(--border-width-thin) solid var(--scene-line); font: var(--text-body-m); }
+  .chip { flex: none; display: grid; place-items: center; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-control);
+    background: color-mix(in oklab, var(--color-brand-500) 14%, transparent); color: var(--color-brand-700); }
+  .chip .material-symbols-outlined { font-size: var(--spacing-lg); }
+
+  /* 01: apoio, em cartão claro */
+  .f-evento { padding: var(--spacing-xl); border: var(--border-width-thin) solid var(--scene-line); border-radius: var(--radius-card); background: var(--color-gray-white); align-self: center; }
+
+  /* 02 e 03: os diferenciais, em um bloco escuro maior */
+  .special {
+    display: grid; gap: var(--spacing-lg); padding: clamp(var(--spacing-lg), 3vw, var(--spacing-2xl));
+    border-radius: var(--radius-card); background: var(--color-gray-800);
+    color: var(--color-gray-50); --scene-fg: var(--color-gray-50); --scene-fg-muted: var(--color-gray-300); --scene-line: var(--color-gray-600);
+    box-shadow: var(--shadow-2xl);
+  }
+  .tag { margin: 0; justify-self: start; padding: var(--spacing-2xs) var(--spacing-sm); border-radius: var(--radius-pill); background: var(--color-brand-500); color: var(--color-gray-950);
+    font: var(--site-kicker); letter-spacing: var(--site-kicker-tracking); text-transform: uppercase; }
+  .special-grid { display: grid; gap: var(--spacing-3xl); }
+  @media (min-width: 720px) { .special-grid { grid-template-columns: 1fr 1fr; gap: var(--spacing-4xl); } }
+  .special .chip { background: color-mix(in oklab, var(--color-brand-500) 18%, transparent); color: var(--color-brand-400); }
+  .special .items li { font-weight: var(--font-weight-label); }
+
+  /* Setas do fluxo 01 → 02 → 03: só um traço com ponta, sem fundo nem sombra (para não parecerem botões), centrado no espaço entre os blocos.
+     No celular os blocos ficam empilhados e a seta aponta para baixo. */
+  .special { position: relative; }
+  .special-grid { position: relative; }
+  .flow { position: absolute; z-index: 1; display: block; pointer-events: none; user-select: none; color: var(--color-brand-500); font-size: var(--spacing-xl); opacity: 0.9; }
+  .flow-a { top: calc(var(--spacing-3xl) / -2); left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+  .flow-b { top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(90deg); }
+  @media (min-width: 720px) {
+    .flow-b { transform: translate(-50%, -50%); }
+  }
+  @media (min-width: 960px) {
+    .flow-a { top: 50%; left: calc(var(--spacing-4xl) / -2); transform: translate(-50%, -50%); }
+  }
+
+  /* ── Ecossistema ───────────────────────────────────── */
+  .eco { display: grid; gap: var(--spacing-xl); }
+  .eco-title { margin: 0; text-align: center; font: var(--text-heading-4); letter-spacing: var(--text-heading-4-tracking); }
+  .map { position: relative; display: grid; gap: var(--spacing-lg); grid-template-columns: 1fr 1fr; }
+  .hub { grid-column: 1 / -1; justify-self: center; display: grid; place-items: center; width: 132px; aspect-ratio: 1; border-radius: var(--radius-full);
+    background: var(--color-gray-900); box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-brand-500) 22%, transparent), var(--shadow-2xl); }
+  .hub img { width: 68%; height: auto; }
+  /* Pulso suave ao redor da plataforma */
+  .hub::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-500) 45%, transparent); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) { .hub::before { animation: po-pulse 2.4s ease-out infinite; } }
+  @keyframes po-flow { to { stroke-dashoffset: -12; } }
+  @keyframes po-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-500) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 22px transparent; } }
+  .lines { display: none; }
+  .col { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-sm); align-content: start; }
+  .node { display: flex; align-items: center; gap: var(--spacing-sm); padding: var(--spacing-sm) var(--spacing-md); min-height: var(--control-height-md);
+    border-radius: var(--radius-control); background: var(--color-gray-800); color: var(--color-gray-50); font: var(--text-body-m); font-weight: var(--font-weight-label); }
+  .node .chip { background: color-mix(in oklab, var(--color-brand-500) 18%, transparent); color: var(--color-brand-400); }
+  .node .chip { width: var(--spacing-xl); height: var(--spacing-xl); }
+
+  /* Celular: a plataforma no alto, ligada por uma linha aos públicos em duas colunas */
+  .hub::after { content: ''; position: absolute; left: 50%; top: 100%; width: 0; height: var(--spacing-lg); border-left: 2px dashed var(--color-brand-500); }
+  .hub { position: relative; order: -1; margin-bottom: var(--spacing-xs); }
+
+  /* Desktop: a plataforma no centro, com conectores curvos até os seis públicos */
+  @media (min-width: 720px) {
+    .map { display: block; aspect-ratio: 960 / 340; max-width: 960px; margin-inline: auto; width: 100%; }
+    .hub::after { display: none; }
+    .lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+    .lines path { fill: none; stroke: var(--color-brand-500); stroke-width: 2; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Os traços correm da plataforma para os públicos, como dados circulando */
+      .lines path { animation: po-flow 1.4s linear infinite; }
+    }
+    .hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 20%; margin: 0; }
+    .col { position: absolute; top: 0; bottom: 0; width: 34%; align-content: space-between; }
+    .left { left: 0; }
+    .right { right: 0; }
+    .node { min-height: 15%; }
+  }
+
+  /* ── Benefícios ────────────────────────────────────── */
+  .benefits { list-style: none; margin: 0; padding: var(--spacing-lg); display: grid; gap: var(--spacing-lg); grid-template-columns: 1fr 1fr;
+    border-radius: var(--radius-card); background: var(--color-gray-900); color: var(--color-gray-50); }
+  .benefits li { display: flex; align-items: center; gap: var(--spacing-sm); font: var(--text-body-m); font-weight: var(--font-weight-label); }
+  .benefits .material-symbols-outlined { flex: none; color: var(--color-brand-400); font-size: var(--spacing-xl); }
+  @media (min-width: 960px) { .benefits { grid-template-columns: repeat(4, 1fr); padding: var(--spacing-xl) var(--spacing-2xl); } }
+</style>

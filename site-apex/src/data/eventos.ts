@@ -5,13 +5,14 @@
  */
 
 export const hero = {
-  title: 'Seu evento, do planejamento à realização. Tudo em um só lugar.',
-  text: 'Organize inscrições, acompanhe vendas e gerencie a operação dos seus eventos automobilísticos com o Apex.',
+  title: 'Toda a gestão do seu evento automobilístico em uma única plataforma',
+  text: 'Da inscrição do piloto à publicação dos resultados. Integre a gestão administrativa, financeira, operacional, técnica e desportiva de suas competições.',
   cta: 'Quero organizar meu evento',
   differentials: [
-    { icon: 'account_balance_wallet', label: 'Painel financeiro para acompanhar seus recebimentos' },
-    { icon: 'payments', label: 'Comece sem custo fixo' },
-    { icon: 'dashboard', label: 'Gestão de eventos em uma única plataforma' },
+    { icon: 'how_to_reg', label: 'Inscrições e pagamentos online' },
+    { icon: 'emoji_events', label: 'Gestão de campeonatos, pontuações e resultados' },
+    { icon: 'build', label: 'Controle técnico e desportivo integrado' },
+    { icon: 'account_balance_wallet', label: 'Gestão financeira e de fornecedores' },
   ],
 };
 
@@ -186,14 +187,55 @@ export const pricing = {
   ],
 };
 
-export const faq = [
-  { title: 'Preciso organizar um campeonato ou posso criar apenas um evento?', content: 'Você pode criar apenas um evento. O Apex atende eventos independentes e também campeonatos com várias etapas.' },
-  { title: 'Posso personalizar a página do meu evento?', content: 'Sim. A página do evento pode levar a identidade visual da sua marca, e também é possível ter um site totalmente personalizado, desenvolvido sob orçamento.', link: { label: 'Falar sobre um site personalizado', href: '#contato' } },
-  { title: 'Como funcionam os repasses?', content: 'Os valores das vendas vão para o painel financeiro, já sem as taxas. Pagamentos em Pix entram em até 24 horas e os de cartão, depois de 30 dias: esses prazos são definidos pela plataforma de pagamento. No painel você vê o que já foi retirado no mês, o que está a receber e o que já está disponível para saque.' },
-  { title: 'Existe mensalidade ou custo para começar?', content: 'Depende de como você contrata. Por evento, você só paga quando vende e pode começar sem custo fixo; os planos Ilimitado e Evento + Reservas são cobrados por mensalidade. [Valores e condições a confirmar]' },
-  { title: 'Quais modalidades posso cadastrar?', content: 'O Apex atende qualquer modalidade de automobilismo, como kart, track day e automobilismo virtual.' },
-  { title: 'Como funciona o controle de inscrições?', content: 'As inscrições ficam centralizadas no painel, onde você acompanha vendas, pagamentos e os participantes, com a categoria de cada um.' },
-  { title: 'Como funciona o gerenciamento de fornecedores?', content: 'No Apex, cada fornecedor possui seu próprio cadastro e gerencia os itens sob sua responsabilidade, como pneus, combustível e motor. Você pode vincular fornecedores à sua conta usando o CNPJ e, depois, associá-los aos eventos em que irão atuar. O fornecedor pode ser sua própria empresa ou um parceiro externo.' },
-  { title: 'Posso vincular o evento a uma federação?', content: 'Sim. O vínculo é opcional e permite associar seu evento a uma federação. Com isso, ela poderá acompanhar o evento, visualizar os inscritos e publicar o ranking.' },
-  { title: 'Como faço para começar?', content: 'Preencha o formulário no fim desta página e fale com a nossa equipe.', link: { label: 'Ir para o formulário', href: '#contato' } },
-];
+/** Posicionamento da Apex Hub: três frentes de gestão, ecossistema e benefícios (seção logo após a Hero). */
+export const positioning = {
+  title: 'Da inscrição à decisão desportiva',
+  subtitle: 'Toda a gestão do automobilismo em uma única plataforma.',
+  text: 'Conectamos organizadores, federações, pilotos, equipes e comissários em uma operação integrada, da gestão do evento às decisões técnicas e desportivas.',
+  fronts: [
+    {
+      id: 'evento', title: 'Gestão do evento', icon: 'event_available',
+      items: [
+        { icon: 'how_to_reg', label: 'Inscrições online' },
+        { icon: 'payments', label: 'Pagamentos' },
+        { icon: 'account_balance_wallet', label: 'Controle financeiro' },
+      ],
+    },
+    {
+      id: 'tecnica', title: 'Gestão técnica', icon: 'build',
+      items: [
+        { icon: 'engineering', label: 'Controle de motores' },
+        { icon: 'history', label: 'Histórico de equipamentos' },
+        { icon: 'lock', label: 'Lacres de pneus' },
+      ],
+    },
+    {
+      id: 'desportiva', title: 'Gestão desportiva', icon: 'gavel',
+      items: [
+        { icon: 'gavel', label: 'Aplicação automática de punições conforme o regulamento' },
+        { icon: 'balance', label: 'Protestos desportivos com pagamento integrado' },
+        { icon: 'space_dashboard', label: 'Painéis especializados para comissários' },
+      ],
+    },
+  ],
+  ecosystem: {
+    title: 'Um ecossistema conectado',
+    // Metade à esquerda, metade à direita da plataforma
+    left: [
+      { icon: 'event_note', label: 'Organizadores' },
+      { icon: 'flag', label: 'Federações' },
+      { icon: 'sports_motorsports', label: 'Pilotos' },
+    ],
+    right: [
+      { icon: 'groups', label: 'Equipes' },
+      { icon: 'build_circle', label: 'Comissários técnicos' },
+      { icon: 'gavel', label: 'Comissários desportivos' },
+    ],
+  },
+  benefits: [
+    { icon: 'speed', label: 'Eficiência operacional' },
+    { icon: 'route', label: 'Rastreabilidade' },
+    { icon: 'visibility', label: 'Transparência' },
+    { icon: 'workspace_premium', label: 'Profissionalização do automobilismo' },
+  ],
+};

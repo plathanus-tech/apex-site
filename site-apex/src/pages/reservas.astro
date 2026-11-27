@@ -29,6 +29,7 @@ import { faq, faqCta } from '../data/reservas';
         <h2 id="rv-faq-title" class="title">Perguntas frequentes</h2>
         <p class="faq-more">{faqCta.text}</p>
         <Button href="#contato">{faqCta.label}</Button>
+        <Button href="/perguntas-frequentes" variant="outline">Ver todas as perguntas</Button>
       </div>
       <FaqAccordion client:visible items={faq} />
     </div>

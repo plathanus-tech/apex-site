@@ -1,18 +1,26 @@
 ---
+import { Button } from '@ds';
 import FaqAccordion from './FaqAccordion';
-import { faq } from '../data/site';
+import type { FaqEntry } from '../data/faq';
+
+interface Props { items: FaqEntry[]; href: string; titleId?: string }
+const { items, href, titleId = 'faq-title' } = Astro.props;
 ---
-<section class="faq section" id="faq" aria-labelledby="faq-title">
+<section class="faq section" id="faq" aria-labelledby={titleId}>
   <div class="wrap grid">
-    <div>
-      <h2 id="faq-title" class="title">Perguntas frequentes</h2>
+    <div class="head">
+      <h2 id={titleId} class="title">Perguntas frequentes</h2>
+      <Button href={href} variant="outline">Ver todas as perguntas</Button>
     </div>
-    <FaqAccordion client:visible items={faq} />
+    <FaqAccordion client:visible items={items} />
   </div>
 </section>
 
 <style>
   .faq { background: var(--color-gray-800); }
+  .head { display: grid; justify-items: start; gap: var(--spacing-lg); }
+  .head .title { margin: 0; }
   .grid { display: grid; gap: var(--spacing-2xl); align-items: start; }
+  @media (max-width: 599px) { .grid { gap: calc(var(--spacing-md) + 12px); } }
   @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1.6fr; gap: var(--spacing-4xl); } }
 </style>

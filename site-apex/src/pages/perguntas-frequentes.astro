@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import FaqExplorer from '../components/FaqExplorer';
+import { faqAllGroups } from '../data/faq';
+---
+<Base
+  title="Perguntas frequentes | Apex"
+  description="Tire suas dúvidas sobre o Apex: gestão de campeonatos e eventos, inscrições, pagamentos, controle técnico, reservas e contratação."
+>
+  <!-- O título, a busca, as categorias e o convite final ficam no componente, que controla a busca e o filtro -->
+  <FaqExplorer client:load groups={faqAllGroups} />
+</Base>
+
+<script>
+  import '../scripts/micro';
+</script>
+
+<!-- A lista do seletor de categorias (celular) abre fora da área clara: este marcador a deixa clara também -->
+<script is:inline>
+  document.body.classList.add('menus-light');
+</script>

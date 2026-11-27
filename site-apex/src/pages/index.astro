@@ -10,6 +10,7 @@ import Modalities from '../components/Modalities.astro';
 import Proof from '../components/Proof.astro';
 import Network from '../components/Network.astro';
 import Faq from '../components/Faq.astro';
+import { faqSampleHome } from '../data/faq';
 import FinalCta from '../components/FinalCta.astro';
 ---
 <Base
@@ -25,7 +26,7 @@ import FinalCta from '../components/FinalCta.astro';
   <Modalities />
   <Proof />
   <Network />
-  <Faq />
+  <Faq items={faqSampleHome} href="/perguntas-frequentes" />
   <FinalCta />
 </Base>
 

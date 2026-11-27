@@ -18,7 +18,7 @@ const base = rawBase && rawBase !== '/' ? '/' + rawBase.replace(/^\/+|\/+$/g, ''
  */
 function prefixBasePaths() {
   const FOLDERS = 'images|videos|video|brand';
-  const PAGES = 'eventos|reservas|v2pe';
+  const PAGES = 'eventos|reservas|v2pe|perguntas-frequentes';
   const quote = '(["\'`]|&quot;|&#34;|&#39;)';
   const rules = [
     // arquivos estáticos: "/images/..." → "/apex-site/images/..."
