@@ -70,7 +70,7 @@ export const pricing = {
   title: 'Uma solução que acompanha o crescimento do seu negócio',
   paragraphs: [
     'Tenha acesso a uma plataforma especializada na gestão de reservas e experiências de pilotagem, com condições comerciais adequadas à realidade da sua operação.',
-    'Conheça nossas modalidades de contratação, simule os valores das suas reservas e descubra as vantagens de utilizar o Apex Reservas individualmente ou em conjunto com o Apex Eventos.',
+    'Conheça nossas modalidades de contratação, simule os valores das suas reservas e descubra a forma de contratação que melhor se adapta ao seu negócio.',
     'Transparência nas taxas, flexibilidade comercial e tecnologia para apoiar o crescimento do seu estabelecimento.',
   ],
   plans: [
