@@ -135,7 +135,7 @@ export default function EventExplorer({ events }: { events: EventItem[] }) {
                   <a className={styles.link} href={e.href} aria-label={`Ver o evento ${e.title}`}>
                     <div className={styles.img}>
                       {e.image
-                        ? <img src={e.image} alt="" loading="lazy" decoding="async" />
+                        ? <img src={e.image} alt={e.imageAlt ?? `Banner do evento ${e.title}`} loading="lazy" decoding="async" />
                         : <span className={styles.ph} aria-hidden="true"><span className="material-symbols-outlined">image</span><span>[Imagem do evento]</span></span>}
                     </div>
                     <div className={styles.body}>

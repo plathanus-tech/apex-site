@@ -190,7 +190,7 @@ export default function Simulator({ lowVolumePercent, highVolumePercent, volumeT
         {percentRange && fixedPercent === undefined && (
           <div className={styles.control}>
             <div className={styles.head}>
-              <label htmlFor="sim-percent">Taxa por ingresso</label>
+              <label htmlFor="sim-percent">Taxa por pagamento</label>
               <output htmlFor="sim-percent" className={styles.fixedValue}>{pctFmt.format(percent)}%</output>
             </div>
             <input

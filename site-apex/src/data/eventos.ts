@@ -116,6 +116,8 @@ export const proof = {
 export type EventStatus = 'abertas' | 'breve' | 'encerrado';
 export interface EventItem {
   title: string; status: EventStatus; dates: string; venue: string; place: string; href: string; image?: string;
+  /** Texto alternativo do banner (se faltar, usa "Banner do evento" + título) */
+  imageAlt?: string;
   /** Dados usados pelos filtros e pela ordenação de /eventos/todos */
   state: string; // UF
   startsAt: string; // AAAA-MM-DD (início do evento)
@@ -126,6 +128,7 @@ export interface EventItem {
 export const events: EventItem[] = [
   // Evento real (dados da página pública no Apex): 1º JCI Kart Rental
   { title: '1º JCI Kart Rental', status: 'abertas', dates: '12/12/2026', venue: 'Kartódromo Internacional - Júnior Kart Clube', place: 'Chapecó - SC', href: 'https://www.apexhub.com.br/junior-kart-clube/events/1-jci-kart-rental', image: '/images/evento-jci.webp',
+    imageAlt: 'Banner do 1º JCI Kart Rental, dia 12/12, com piloto em kart azul – Kartódromo Júnior Kart Clube, Chapecó',
     state: 'SC', startsAt: '2026-12-12', modality: 'Kart rental', categories: ['85 kg', '95 kg', '110 kg'] },
   { title: 'Título do evento 2', status: 'breve', dates: 'dd/mm/aaaa - dd/mm/aaaa', venue: 'Kartódromo [nome]', place: 'Cidade - UF', href: '#',
     state: 'PR', startsAt: '2027-01-23', modality: 'Kart', categories: ['Cadete', 'Mirim', 'F4 Sênior'] },
@@ -169,9 +172,9 @@ export const pricing = {
     {
       id: 'evento',
       name: 'Por evento',
-      tagline: 'De 3% a 8% por ingresso',
-      heading: 'Sem mensalidade. Taxa por ingresso, conforme a negociação',
-      lead: 'Sem custos fixos para começar. A taxa vai de 3% a 8% por ingresso, conforme a negociação, mais as taxas de pagamento (cartão de crédito 3,3% e Pix 0,79%). Você decide se prefere absorvê-las ou repassá-las aos participantes.',
+      tagline: 'De 3% a 8% por pagamento',
+      heading: 'Sem mensalidade. Taxa por pagamento, conforme a negociação',
+      lead: 'Sem custos fixos para começar. A taxa vai de 3% a 8% por pagamento, conforme a negociação, mais as taxas de pagamento (cartão de crédito 3,3% e Pix 0,79%). Você decide se prefere absorvê-las ou repassá-las aos participantes.',
       points: [] as string[],
       payers: { title: 'Quem assume a taxa', items: ['Organizador', 'Participante'], caption: 'A escolha é do organizador' },
       calc: { ...perEventFees, gateway: gatewayFees },
@@ -195,9 +198,9 @@ export const pricing = {
     {
       id: 'reservas',
       name: 'Reservas',
-      tagline: '3% por reserva + suporte',
-      heading: 'Apex Reservas: 3% por reserva e suporte mensal',
-      lead: 'Para quem usa o Apex Reservas: 3% por reserva, mais as taxas de pagamento (cartão de crédito 3,3% e Pix 0,79%) e o suporte de R$ 599,00 por mês.',
+      tagline: '3% por pagamento + suporte',
+      heading: 'Apex Reservas: 3% por pagamento e suporte mensal',
+      lead: 'Para quem usa o Apex Reservas: 3% por pagamento, mais as taxas de pagamento (cartão de crédito 3,3% e Pix 0,79%) e o suporte de R$ 599,00 por mês.',
       points: [] as string[],
       calc: { ...reservasFees, gateway: gatewayFees, copy: reservasSimCopy },
     },
@@ -319,7 +322,7 @@ export const technical = {
   text: 'A Apex Hub permite controlar a distribuição, utilização e substituição de equipamentos, além de acompanhar o fornecimento e consumo de combustível durante as competições. Todas as informações são centralizadas em uma única plataforma, proporcionando maior controle operacional, rastreabilidade e transparência.',
   cards: [
     {
-      id: 'motores', image: '/images/tecnica/motores.webp', alt: 'Mecânico de kart ao lado de um motor de kart em bancada',
+      id: 'motores', image: '/images/tecnica/motores.webp', alt: 'Motor de kart OK-N em detalhe, controlado pela gestão técnica de motores do Apex Eventos',
       title: 'Gestão de motores',
       summary: 'Sorteio, distribuição, trocas, histórico de utilização e aplicação automática de punições.',
       items: [
@@ -346,7 +349,7 @@ export const technical = {
       ],
     },
     {
-      id: 'combustivel', image: '/images/tecnica/combustivel.webp', alt: 'Dois integrantes de equipe no box, durante o abastecimento de um kart',
+      id: 'combustivel', image: '/images/tecnica/combustivel.webp', alt: 'Integrante de equipe com barba abastecendo um kart no paddock de um campeonato de kart, ao lado de outro integrante',
       title: 'Gestão de combustível',
       summary: 'Distribuição, registro de abastecimentos, histórico e controle de consumo por piloto.',
       items: [

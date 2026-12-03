@@ -8,7 +8,7 @@ const tone = event.status === 'abertas' ? 'success' : event.status === 'breve' ?
   <a class="link" href={event.href} aria-label={`Ver o evento ${event.title}`}>
     <div class="img">
       {event.image
-        ? <img src={event.image} alt="" loading="lazy" decoding="async" />
+        ? <img src={event.image} alt={event.imageAlt ?? `Banner do evento ${event.title}`} loading="lazy" decoding="async" />
         : <span class="ph" aria-hidden="true"><span class="material-symbols-outlined">image</span><span>[Imagem do evento]</span></span>}
     </div>
     <div class="body">

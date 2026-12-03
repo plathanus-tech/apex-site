@@ -30,7 +30,7 @@ const tone = (e: EventItem) => (e.status === 'abertas' ? 'success' : e.status ==
         <article class="feat">
           <a class="fimg" href={featured.href} tabindex="-1" aria-hidden="true">
             {featured.image
-              ? <img src={featured.image} alt="" loading="lazy" decoding="async" />
+              ? <img src={featured.image} alt={featured.imageAlt ?? `Banner do evento ${featured.title}`} loading="lazy" decoding="async" />
               : <span class="ph"><span class="material-symbols-outlined">image</span><span>[Imagem do evento]</span></span>}
           </a>
           <div class="fbody">

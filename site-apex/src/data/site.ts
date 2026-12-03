@@ -118,10 +118,10 @@ export const howItWorks = [
 // Exemplos ilustrativos: a lista NÃO é exaustiva e o último card indica que há outras modalidades
 export const modalities = {
   items: [
-    { name: 'Kart', image: 'mod-kart-1', position: '35% 50%' }, // mantém o kart inteiro no corte quadrado
-    { name: 'Track day', image: 'mod-track-day', position: '100% 50%' }, // enquadra o carro inteiro quando a foto é cortada
-    { name: 'Automobilismo virtual', image: 'mod-automobilismo-virtual' },
-    { name: 'E outras modalidades', image: 'mod-outras-modalidades' },
+    { name: 'Kart', image: 'mod-kart-1', position: '35% 50%', alt: 'Piloto num kart vermelho em curva de autódromo, em evento de kart' }, // mantém o kart inteiro no corte quadrado
+    { name: 'Track day', image: 'mod-track-day', position: '100% 50%', alt: 'Porsche azul derrapando em pista, em evento de track day' }, // enquadra o carro inteiro quando a foto é cortada
+    { name: 'Automobilismo virtual', image: 'mod-automobilismo-virtual', alt: 'Piloto num simulador de três telas, em evento de automobilismo virtual' },
+    { name: 'E outras modalidades', image: 'mod-outras-modalidades', alt: 'Carros de corrida de diferentes categorias em uma pista de autódromo' },
   ],
 };
 

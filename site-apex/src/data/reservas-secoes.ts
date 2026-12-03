@@ -306,7 +306,7 @@ export const rvSections: RvSection[] = [
         { title: 'Kartódromos indoor', texts: ['Gestão de baterias, veículos, horários e experiências em pistas cobertas.'], image: 'negocio-indoor', alt: 'Karts em uma pista indoor coberta' },
         { title: 'Kartódromos outdoor', texts: ['Gestão de múltiplas pistas, traçados e modalidades de kart rental.'], image: 'negocio-outdoor', alt: 'Três karts disputando posição em uma curva do kartódromo' },
         { title: 'Experiências com carros', texts: ['Comercialização de sessões e experiências com veículos esportivos.'], image: 'negocio-carros', alt: 'Carro esportivo azul em uma curva de circuito, com o piloto ao volante' },
-        { title: 'Experiências para grupos', texts: ['Baterias exclusivas para aniversários, confraternizações e encontros corporativos.'], image: 'negocio-grupos', alt: 'Grupo de pilotos comemorando diante dos karts alinhados na pista' },
+        { title: 'Experiências para grupos', texts: ['Baterias exclusivas para aniversários, confraternizações e encontros corporativos.'], image: 'negocio-grupos', alt: 'Grupo de amigos ao lado de karts: bateria fechada para aniversário e confraternização em kartódromo' },
       ],
     },
   },
