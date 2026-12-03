@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import EvAudienceUnified from '../components/eventos/EvAudienceUnified.astro';
+import EvInfoShare from '../components/eventos/EvInfoShare.astro';
+// Prévia interna (não indexada): as duas versões de "A informação certa para quem precisa dela"
+---
+<Base title="Prévia: A informação certa" description="Prévia interna das duas versões da seção." noindex>
+  <div class="pv wrap"><p class="kicker">Prévia interna</p><p class="tag">Versão A: seção própria (depois de Gestão desportiva)</p></div>
+  <EvInfoShare />
+  <div class="pv wrap"><p class="tag">Versão B: unificada com "Uma plataforma para todos os envolvidos na competição"</p></div>
+  <EvAudienceUnified />
+</Base>
+
+<style>
+  .pv { padding-top: calc(var(--site-header-h) + var(--spacing-xl)); padding-bottom: var(--spacing-md); }
+  .tag { margin: 0; font: var(--text-body-m); color: var(--scene-fg-muted); }
+</style>

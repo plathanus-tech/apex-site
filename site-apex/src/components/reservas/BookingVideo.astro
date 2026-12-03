@@ -1,31 +1,34 @@
 ---
-import Win from '../eventos/Win.astro';
+// Gravação real do site de reservas no celular: escolha do horário, dados dos participantes, pagamento e confirmação
 ---
-<!-- Gravação real do site de reservas: escolha do horário, dados dos participantes, pagamento e confirmação -->
 <div class="vid" data-booking-video>
-  <Win label="Site de reservas do estabelecimento">
+  <div class="phone">
+    <span class="island" aria-hidden="true"></span>
     <video
-      muted loop playsinline preload="metadata" poster="/videos/reservas-online-poster.webp"
-      width="1600" height="912" aria-label="Vídeo do fluxo de reserva no site de uma marca fictícia, mostrando o fluxo real: da escolha da data e do horário até a finalização do pagamento"
+      muted loop playsinline preload="metadata" poster="/videos/reservas-celular-poster.webp"
+      width="416" height="832" aria-label="Vídeo do fluxo de reserva pelo celular no site de reservas, mostrando a escolha do horário, o cadastro dos participantes e o pagamento"
     >
-      <source src="/videos/reservas-online.mp4" type="video/mp4" />
+      <source src="/videos/reservas-celular.mp4" type="video/mp4" />
     </video>
-  </Win>
-  <button type="button" class="toggle" data-video-toggle aria-label="Pausar vídeo">
-    <span class="material-symbols-outlined" aria-hidden="true">pause</span>
-  </button>
+    <button type="button" class="toggle" data-video-toggle aria-label="Pausar vídeo">
+      <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+    </button>
+  </div>
 </div>
 
 <style>
-  .vid { position: relative; }
-  .toggle { position: absolute; right: var(--spacing-md); bottom: var(--spacing-md); z-index: 1; display: grid; place-items: center; cursor: pointer;
+  .vid { display: grid; justify-items: center; }
+  /* Moldura de celular em volta da gravação (proporção 1:2 do vídeo) */
+  .phone { position: relative; width: min(100%, 340px); padding: 10px; border-radius: 44px; background: var(--color-gray-950);
+    border: 2px solid var(--color-gray-600); box-shadow: var(--shadow-2xl), 0 0 0 6px color-mix(in oklab, var(--color-gray-white) 4%, transparent); }
+  .island { position: absolute; top: 18px; left: 50%; z-index: 2; width: 84px; height: 22px; transform: translateX(-50%); border-radius: var(--radius-full); background: var(--color-gray-950); }
+  .phone video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; border-radius: 34px; background: var(--color-gray-white); object-fit: cover; }
+  .toggle { position: absolute; right: 22px; bottom: 22px; z-index: 3; display: grid; place-items: center; cursor: pointer;
     width: var(--control-height-md); height: var(--control-height-md); padding: 0; border-radius: var(--radius-full);
     border: var(--border-width-thin) solid var(--color-gray-600); background: color-mix(in oklab, var(--color-gray-900) 60%, transparent); color: var(--color-gray-white); }
   .toggle[hidden] { display: none; }
   .toggle:hover { background: var(--color-gray-900); }
   .toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
-  .vid :global(.win) { box-shadow: var(--shadow-2xl); }
-  .vid video { display: block; width: 100%; height: auto; aspect-ratio: 1600 / 912; background: var(--color-gray-white); }
 </style>
 
 <script>

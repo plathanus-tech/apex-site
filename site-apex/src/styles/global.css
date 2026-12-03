@@ -61,3 +61,11 @@ a { color: inherit; }
 
 /* Sem a cena dos benefícios no vídeo (celular/tablet), a frase da transição some para não colidir com o título da seção que sobe */
 .intro-pinned:not(.has-pov-benefits) .cockpit-copy { display: none; }
+
+/* Destaque informativo (fecho de seção em Reservas e Eventos): complemento discreto, não chamada de ação */
+.apex-note { display: flex; gap: var(--spacing-sm); align-items: flex-start; padding: calc(var(--spacing-xs) + 2px) var(--spacing-md);
+  border-left: 2px solid color-mix(in oklab, var(--color-brand-500) 60%, transparent);
+  background: color-mix(in oklab, var(--color-brand-500) 4%, transparent);
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
+  color: var(--scene-fg-muted); font: var(--text-body-s); }
+.apex-note > .material-symbols-outlined { flex: none; margin-top: 1px; font-size: calc(var(--spacing-lg) - 6px); color: var(--color-brand-500); opacity: .85; }

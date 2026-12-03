@@ -10,7 +10,11 @@ import { cta } from '../../data/reservas';
   <div class="wrap inner">
     <div class="copy">
       <h2 id="rv-cta-title" class="cta-title">{cta.title}</h2>
-      <p class="lead">{cta.lead}</p>
+      {cta.paragraphs.map((x, i) => <p class={i === 0 ? 'lead' : 'lead more'}>{x}</p>)}
+      <p class="ask">{cta.ask}</p>
+      <ul class="hl">
+        {cta.highlights.map((h) => (<li><span class="material-symbols-outlined" aria-hidden="true">{h.icon}</span>{h.label}</li>))}
+      </ul>
     </div>
     <div class="panel">
       <ContactForm client:visible endpoint={CONTACT_ENDPOINT} solutions={contactSolutions} defaultSolutions={['reservas']} submitLabel={cta.submit} />
@@ -27,8 +31,14 @@ import { cta } from '../../data/reservas';
   .anchor { position: absolute; top: calc(var(--site-header-h) * -1); }
   .inner { display: grid; gap: var(--spacing-3xl); align-items: start; }
   @media (min-width: 960px) { .inner { grid-template-columns: 1fr minmax(420px, 540px); gap: var(--spacing-4xl); } }
-  .cta-title { margin: 0; font: var(--site-title); font-size: clamp(28px, 3.4vw, 48px); letter-spacing: var(--site-title-tracking); max-width: 16ch; text-wrap: balance; }
-  .copy .lead { margin-top: var(--spacing-md); max-width: 44ch; }
+  .cta-title { margin: 0; font: var(--site-title); font-size: clamp(28px, 3.4vw, 48px); letter-spacing: var(--site-title-tracking); max-width: 18ch; text-wrap: balance; }
+  .copy .lead { margin-top: var(--spacing-md); max-width: 52ch; }
+  .copy .lead.more { color: var(--scene-fg-muted); }
+  .ask { margin: var(--spacing-lg) 0 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+  .hl { list-style: none; margin: var(--spacing-lg) 0 0; padding: var(--spacing-lg) 0 0; border-top: var(--border-width-thin) solid var(--scene-line); display: flex; flex-wrap: wrap; gap: var(--spacing-md) var(--spacing-xl); }
+  @media (min-width: 960px) { .hl { flex-wrap: nowrap; gap: var(--spacing-lg); } .hl li { white-space: nowrap; } }
+  .hl li { display: flex; align-items: center; gap: var(--spacing-sm); font: var(--text-body-m); font-weight: var(--font-weight-label); }
+  .hl .material-symbols-outlined { color: var(--color-brand-400); font-size: calc(var(--spacing-xl) - 4px); }
   .panel { padding: var(--spacing-xl); border-radius: var(--radius-card); border: var(--border-width-thin) solid var(--scene-line);
     background: var(--color-bg-surface); box-shadow: var(--shadow-2xl); }
   @media (max-width: 520px) { .panel { padding: var(--spacing-lg); } }

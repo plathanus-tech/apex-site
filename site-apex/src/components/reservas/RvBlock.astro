@@ -1,0 +1,150 @@
+---
+// Seção genérica da página Apex Reservas, montada a partir de src/data/reservas-secoes.ts
+import RvVisual from './RvVisual.astro';
+import type { RvSection } from '../../data/reservas-secoes';
+interface Props { s: RvSection }
+const { s } = Astro.props;
+const [lead, ...rest] = s.paragraphs;
+const split = s.layout === 'split';
+const titleId = `rv-${s.id}-title`;
+---
+<section class="rv-sec section" data-tone={s.tone} data-bg={s.bg} id={s.id} aria-labelledby={titleId}>
+  <div class="wrap">
+    {s.layout === 'rows' ? (
+      <>
+        <div class="rv-split rv-top">
+          <div class="rv-copy">
+            <h2 id={titleId} class="title rv-title">{s.title}</h2>
+            {lead && <p class="rv-lead">{lead}</p>}
+            {rest.map((p) => <p class="rv-txt">{p}</p>)}
+          </div>
+          {s.visual && <div class="rv-visual"><RvVisual v={s.visual} /></div>}
+        </div>
+
+        {s.groups && (
+          <div class="rv-pair">
+            {s.groups.map((g, n) => (
+              <>
+                {n === 1 && <div class="rv-pair-link" aria-hidden="true"><span class="material-symbols-outlined">sync_alt</span></div>}
+                <section class={`rv-pcard ${n === 1 ? 'alt' : ''}`} data-reveal aria-label={g.title}>
+                  <header class="rv-pcard-head">
+                    {g.icon && <span class="rv-pcard-ico" aria-hidden="true"><span class="material-symbols-outlined">{g.icon}</span></span>}
+                    <h3>{g.title}</h3>
+                  </header>
+                  <ul class="rv-checks">{g.items.map((i) => (<li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>))}</ul>
+                </section>
+              </>
+            ))}
+          </div>
+        )}
+
+        {s.flow && (
+          <section class="rv-flow" data-flow aria-label={s.flow.title}>
+            <div class="rv-flow-head">
+              <h3 class="rv-flow-title">{s.flow.title}</h3>
+              {s.closing && <p class="rv-flow-closing">{s.closing}</p>}
+            </div>
+            <ol class="rv-flow-list">
+              <li class="rv-flow-line" aria-hidden="true" role="presentation"><span class="rv-flow-fill"></span></li>
+              {s.flow.steps.map((st, n) => (
+                <li class="rv-flow-step">
+                  <span class="rv-flow-chip" aria-hidden="true"><span class="material-symbols-outlined">{st.icon}</span></span>
+                  <div class="rv-flow-text"><span class="rv-flow-n">Etapa {n + 1}</span><h4>{st.title}</h4><p>{st.text}</p></div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+        {!s.flow && s.closing && <p class="rv-closing apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{s.closing}</p>}
+        {s.notice && <p class="placeholder-tag rv-notice" style="margin-top:var(--spacing-md)">{s.notice}</p>}
+      </>
+    ) : split ? (
+      <div class="rv-split">
+        <div class="rv-copy">
+          <h2 id={titleId} class="title rv-title">{s.title}</h2>
+          {lead && <p class="rv-lead">{lead}</p>}
+          {rest.map((p) => <p class="rv-txt">{p}</p>)}
+          {s.groups && (
+            <div class={`rv-groups cols-${s.groups.length}`}>
+              {s.groups.map((g) => (
+                <div class="rv-group">
+                  <h3>{g.title}</h3>
+                  <ul class="rv-checks">{g.items.map((i) => (<li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>))}</ul>
+                </div>
+              ))}
+            </div>
+          )}
+          {s.checks && <ul class="rv-checks">{s.checks.map((i) => (<li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>))}</ul>}
+          {s.closing && <p class="rv-closing apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{s.closing}</p>}
+          {s.notice && <p class="placeholder-tag rv-notice">{s.notice}</p>}
+        </div>
+        {s.visual && <div class="rv-visual"><RvVisual v={s.visual} /></div>}
+      </div>
+    ) : (
+      <>
+        <header class="rv-head">
+          <h2 id={titleId} class="title rv-title">{s.title}</h2>
+          {lead && <p class="rv-lead">{lead}</p>}
+          {rest.map((p) => <p class="rv-txt">{p}</p>)}
+          {s.checks && <ul class="rv-checks">{s.checks.map((i) => (<li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>))}</ul>}
+          {s.notice && <p class="placeholder-tag rv-notice">{s.notice}</p>}
+        </header>
+        {s.closingAbove && s.closing && <p class="rv-closing apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{s.closing}</p>}
+        {s.visual && <RvVisual v={s.visual} />}
+        {s.groups && (
+          <div class={`rv-groups cols-${s.groups.length}`}>
+            {s.groups.map((g) => (
+              <div class="rv-group">
+                <h3>{g.title}</h3>
+                <ul class="rv-checks">{g.items.map((i) => (<li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>))}</ul>
+              </div>
+            ))}
+          </div>
+        )}
+        {!s.closingAbove && s.closing && <p class="rv-closing apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{s.closing}</p>}
+      </>
+    )}
+  </div>
+</section>
+
+<script>
+  // "Como funciona": a linha vai se preenchendo e as etapas acendem conforme a rolagem
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((flow) => {
+    const list = flow.querySelector<HTMLElement>('.rv-flow-list');
+    const steps = [...flow.querySelectorAll<HTMLElement>('.rv-flow-step')];
+    const fill = flow.querySelector<HTMLElement>('.rv-flow-fill');
+    if (!list || !fill) return;
+    // a linha termina no centro do último círculo (e não no fim do texto da última etapa)
+    const line = flow.querySelector<HTMLElement>('.rv-flow-line');
+    const fitLine = () => {
+      const chips = flow.querySelectorAll<HTMLElement>('.rv-flow-chip');
+      if (!line || !chips.length) return;
+      const lr = list.getBoundingClientRect(), c = chips[chips.length - 1].getBoundingClientRect();
+      line.style.bottom = `${Math.max(0, lr.bottom - (c.top + c.height / 2))}px`;
+    };
+    fitLine();
+    addEventListener('resize', fitLine);
+    if (reduce) return; // sem animação: tudo fica aceso (estado padrão)
+    flow.classList.add('is-anim');
+    const update = () => {
+      const mark = innerHeight * 0.62; // altura da tela em que a "linha de leitura" fica
+      const r = list.getBoundingClientRect();
+      const first = steps[0].querySelector<HTMLElement>('.rv-flow-chip')!.getBoundingClientRect();
+      const lastEl = steps[steps.length - 1].querySelector<HTMLElement>('.rv-flow-chip')!.getBoundingClientRect();
+      const y0 = first.top + first.height / 2, y1 = lastEl.top + lastEl.height / 2;
+      const p = Math.min(1, Math.max(0, (mark - y0) / (y1 - y0)));
+      fill.style.transform = `scaleY(${p})`;
+      steps.forEach((st) => {
+        const c = st.querySelector<HTMLElement>('.rv-flow-chip')!.getBoundingClientRect();
+        st.classList.toggle('on', c.top + c.height / 2 <= mark);
+      });
+      void r;
+    };
+    let tick = false;
+    const on = () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; update(); }); } };
+    addEventListener('scroll', on, { passive: true });
+    addEventListener('resize', on);
+    update();
+  });
+</script>

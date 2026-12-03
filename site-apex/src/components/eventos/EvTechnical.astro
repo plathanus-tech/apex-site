@@ -1,0 +1,86 @@
+---
+import { technical } from '../../data/eventos';
+const { title, lead, text, cards, benefitsTitle, benefits, closing } = technical;
+// Os itens de cada frente viram uma frase corrida: separados por vírgula, com "e" antes do último e ponto final
+const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+const toSentence = (items: string[]) => {
+  const parts = items.map((s, i) => (i === 0 ? s : lower(s)));
+  return parts.length < 2 ? `${parts[0] ?? ''}.` : `${parts.slice(0, -1).join(', ')} e ${parts[parts.length - 1]}.`;
+};
+---
+<section class="tc section" aria-labelledby="tc-title">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="tc-title" class="title">{title}</h2>
+      <p class="lead">{lead}</p>
+      <p class="txt">{text}</p>
+    </header>
+
+    <!-- Três frentes técnicas, cada uma com foto, resumo e a lista completa de funções -->
+    <ul class="cards">
+      {cards.map((c) => (
+        <li class="card" data-reveal>
+          <div class="ph"><img class="photo" src={c.image} alt={c.alt} width="468" height="352" loading="lazy" decoding="async" /></div>
+          <div class="body">
+            <span class="bar" aria-hidden="true"></span>
+            <h3>{c.title}</h3>
+            <p class="functions">{toSentence(c.items)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <div class="benefits">
+      <h3 class="b-title">{benefitsTitle}</h3>
+      <ul class="b-grid">
+        {benefits.map((b) => (
+          <li data-reveal>
+            <span class="material-symbols-outlined b-ico" aria-hidden="true">{b.icon}</span>
+            <div>
+              <h4>{b.title}</h4>
+              <p>{b.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <p class="closing apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">verified</span>{closing}</p>
+  </div>
+</section>
+
+<style>
+  /* Seção escura (gray-800): alterna com a seção clara de fornecedores, antes, e com a clara de tamanhos de evento, depois */
+  .tc { background: var(--color-gray-800); }
+  .tc .wrap { display: grid; gap: var(--spacing-3xl); }
+  .head { display: grid; gap: var(--spacing-md); }
+  .lead, .txt { margin: 0; font: var(--site-lead); max-width: 72ch; }
+  /* As duas frases de abertura têm a mesma aparência: mesma fonte, peso e cor */
+  .lead, .txt { color: var(--scene-fg-muted); }
+
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-lg); grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card { display: flex; flex-direction: column; overflow: hidden; border: var(--border-width-thin) solid var(--scene-line); border-radius: var(--radius-card); background: var(--color-gray-900); }
+  /* Mesmo card dos cards de foto de Apex Reservas: foto que se funde ao fundo preto, barra laranja curta e título */
+  .ph { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-gray-800); }
+  .photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.88) contrast(1.05) saturate(1); }
+  .ph::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(0deg, var(--color-gray-900) 0%, color-mix(in oklab, var(--color-gray-900) 35%, transparent) 38%, transparent 70%),
+                radial-gradient(70% 60% at 90% 0%, color-mix(in oklab, var(--color-brand-500) 24%, transparent), transparent 70%); }
+  .bar { width: var(--spacing-xl); height: 3px; border-radius: var(--radius-pill); background: var(--color-brand-500); margin-bottom: var(--spacing-xs); }
+  .body { display: grid; gap: var(--spacing-sm); align-content: start; padding: var(--spacing-lg); }
+  .card h3 { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); }
+  /* Só a frase com as funções, com o mesmo peso visual do texto de apoio de "Pagamentos e repasses" (16px, cinza suave) */
+  .functions { margin: 0; color: var(--scene-fg-muted); font: var(--text-body-m); line-height: 1.5; }
+
+  /* Benefícios em destaque: duas colunas, ícone ao lado de título e texto */
+  .b-title { margin: 0 0 var(--spacing-lg); font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); }
+  .b-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-xl) var(--spacing-3xl); grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .b-grid { grid-template-columns: 1fr 1fr; } }
+  .b-grid li { display: flex; align-items: flex-start; gap: var(--spacing-md); }
+  .b-ico { flex: none; color: var(--color-brand-400); font-size: var(--spacing-xl); }
+  .b-grid h4 { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+  .b-grid p { margin: var(--spacing-2xs) 0 0; color: var(--scene-fg-muted); font: var(--text-body-m); max-width: 44ch; }
+
+  .closing { margin: 0; max-width: 78ch; }
+</style>

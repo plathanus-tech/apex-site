@@ -4,23 +4,22 @@ import { Button } from '@ds';
 import FaqAccordion from '../components/FaqAccordion';
 import RvHero from '../components/reservas/RvHero.astro';
 import RvBooking from '../components/reservas/RvBooking.astro';
-import RvOperation from '../components/reservas/RvOperation.astro';
-import RvModalities from '../components/reservas/RvModalities.astro';
+import RvBlock from '../components/reservas/RvBlock.astro';
 import RvPricing from '../components/reservas/RvPricing.astro';
-import RvProof from '../components/reservas/RvProof.astro';
 import RvCta from '../components/reservas/RvCta.astro';
 import { faq, faqCta } from '../data/reservas';
+import { rvSections } from '../data/reservas-secoes';
+import '../styles/reservas-sections.css';
+// Seções da página: 1 topo, 2 "Sua pista sempre aberta", 3 a 16 (RvBlock, ver data/reservas-secoes.ts), 17 preços, 18 perguntas, 19 formulário.
+// As seções antigas (empresas, "Controle toda a operação" e "Do kartódromo a outras experiências") ficam nos arquivos, mas não aparecem mais.
 ---
 <Base
   title="Apex Reservas | Gestão e reservas para pistas e experiências de pilotagem"
   description="Gerencie veículos, pistas, horários e reservas em uma única plataforma, do kartódromo às experiências com carros e outros veículos. Com site para os clientes reservarem online."
 >
   <RvHero />
-  <!-- Prova social logo após o hero. Se for removida, basta apagar esta linha: as demais seções alternam o fundo e continuam completas -->
-  <RvProof />
   <RvBooking />
-  <RvOperation />
-  <RvModalities />
+  {rvSections.map((s) => <RvBlock s={s} />)}
   <RvPricing />
 
   <section class="faq section" id="faq" aria-labelledby="rv-faq-title">
@@ -28,8 +27,10 @@ import { faq, faqCta } from '../data/reservas';
       <div class="faq-head">
         <h2 id="rv-faq-title" class="title">Perguntas frequentes</h2>
         <p class="faq-more">{faqCta.text}</p>
-        <Button href="#contato">{faqCta.label}</Button>
-        <Button href="/perguntas-frequentes" variant="outline">Ver todas as perguntas</Button>
+        <div class="faq-btns">
+          <Button href="#contato">{faqCta.label}</Button>
+          <Button href="/perguntas-frequentes" variant="outline">Ver todas as perguntas</Button>
+        </div>
       </div>
       <FaqAccordion client:visible items={faq} />
     </div>
@@ -44,6 +45,9 @@ import { faq, faqCta } from '../data/reservas';
   :global(main .title), :global(main .cta-title) { font-size: clamp(28px, 3.4vw, 48px); }
   .faq-head { display: grid; justify-items: start; gap: var(--spacing-md); }
   .faq-head .title { margin: 0; }
+  .faq-btns { display: grid; justify-items: stretch; gap: var(--spacing-md); width: fit-content; max-width: 100%; }
+  .faq-btns > :global(a), .faq-btns > :global(button) { justify-content: center; text-align: center; }
+  @media (max-width: 599px) { .faq-btns { width: 100%; } } /* Celular: botões na largura toda, respeitando o padding da página */
   .faq-more { margin: 0; color: var(--scene-fg-muted); }
   .grid { display: grid; gap: var(--spacing-2xl); align-items: start; }
   @media (max-width: 599px) { .grid { gap: var(--spacing-md); } } /* Celular: 16px entre o cabeçalho do FAQ e as perguntas */

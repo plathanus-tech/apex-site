@@ -21,7 +21,7 @@ interface Plan {
   /** Texto de apoio (opcional) abaixo do título. */
   lead?: string;
   /** Taxas da calculadora; só a forma "Por evento" tem. */
-  calc?: { lowVolumePercent: number; highVolumePercent: number; volumeThreshold: number; priceMax?: number; gateway?: { pix: number; card: number }; copy?: SimCopy };
+  calc?: { lowVolumePercent: number; highVolumePercent: number; volumeThreshold: number; percentRange?: { min: number; max: number; step: number }; fixedPercent?: number; priceMax?: number; gateway?: { pix: number; card: number }; copy?: SimCopy };
 }
 
 interface Props {
@@ -70,7 +70,7 @@ export default function PricingPlans({ plans }: Props) {
           {plan.points.length > 0 && (
             <ul className={styles.points}>
               {plan.points.map((pt) => (
-                <li key={pt}><span className={`material-symbols-outlined ${styles.ic}`} aria-hidden="true">check_circle</span>{pt}</li>
+                <li key={pt}><span className={`material-symbols-outlined ${styles.ic}`} aria-hidden="true">check</span>{pt}</li>
               ))}
             </ul>
           )}

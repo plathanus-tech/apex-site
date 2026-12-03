@@ -11,7 +11,7 @@ import { athlete } from '../../data/eventos';
           <li><span class="material-symbols-outlined ico" aria-hidden="true">{i.icon}</span>{i.label}</li>
         ))}
       </ul>
-      <p class="note"><span class="material-symbols-outlined" aria-hidden="true">flag</span>{athlete.note}</p>
+      <p class="note apex-note"><span class="material-symbols-outlined" aria-hidden="true">flag</span>{athlete.note}</p>
     </div>
 
     <div class="mock">
@@ -44,9 +44,7 @@ import { athlete } from '../../data/eventos';
   .list { list-style: none; margin: var(--spacing-xl) 0 0; padding: 0; display: grid; gap: var(--spacing-md); }
   .list li { display: flex; align-items: center; gap: var(--spacing-md); font: var(--text-heading-6); font-size: var(--font-size-xl); letter-spacing: var(--text-heading-6-tracking); }
   .ico { font-size: var(--font-size-2xl); color: var(--color-brand-500); }
-  .note { margin: var(--spacing-xl) 0 0; display: flex; gap: var(--spacing-sm); align-items: flex-start; padding: var(--spacing-md);
-    border-left: 3px solid var(--color-brand-500); background: color-mix(in oklab, var(--color-brand-500) 8%, transparent); border-radius: 0 var(--radius-control) var(--radius-control) 0; color: var(--scene-fg); }
-  .note .material-symbols-outlined { color: var(--color-brand-500); flex: none; }
+  .note { margin: var(--spacing-xl) 0 0; }
 
   .mock { position: relative; padding-bottom: var(--spacing-3xl); }
   .desk :global(.win) { height: clamp(300px, 42vw, 520px); }

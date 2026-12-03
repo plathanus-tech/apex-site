@@ -1,5 +1,5 @@
 ---
-import { features } from '../../data/eventos';
+import { features, payment } from '../../data/eventos';
 const [gestao, operacao, marca, pagamentos] = features.items;
 // Valores dos recortes de interface abaixo são exemplos ilustrativos (não são dados reais)
 const bars = [38, 52, 44, 66, 58, 80, 72, 92];
@@ -38,12 +38,12 @@ const bars = [38, 52, 44, 66, 58, 80, 72, 92];
         </div>
         <div class="vis opvis">
           <ul class="chips">
-            <li>Pneus</li><li>Abastecimento</li><li>Fornecedores</li>
+            <li>Pneus</li><li>Combustível</li><li>Fornecedores</li>
           </ul>
           <div class="trio" aria-hidden="true">
-            <span class="ph"><img src="/images/ops-mecanica.webp" width="588" height="318" loading="lazy" decoding="async" alt="" /></span>
-            <span class="ph"><img src="/images/ops-pneu.webp" width="588" height="318" loading="lazy" decoding="async" alt="" /></span>
-            <span class="ph"><img src="/images/ops-capacetes.webp" width="588" height="318" loading="lazy" decoding="async" alt="" /></span>
+            <span class="ph"><img src="/images/tecnica/pneus.webp" width="468" height="352" loading="lazy" decoding="async" alt="" /></span>
+            <span class="ph"><img src="/images/tecnica/combustivel.webp" width="468" height="352" loading="lazy" decoding="async" alt="" /></span>
+            <span class="ph"><img src="/images/tecnica/motores.webp" width="468" height="352" loading="lazy" decoding="async" alt="" /></span>
           </div>
         </div>
       </article>
@@ -62,27 +62,33 @@ const bars = [38, 52, 44, 66, 58, 80, 72, 92];
         </div>
       </article>
 
-      <!-- 4. Pagamentos e repasses: pagamento aprovado e o valor no painel financeiro (Pix em até 24 horas) -->
+      <!-- 4. Pagamentos e repasses: cartão em destaque, na largura toda, com o texto completo, os itens e o espaço da captura do painel financeiro -->
       <article class="tile t-pay">
-        <div class="head">
-          <span class="material-symbols-outlined ico" aria-hidden="true">{pagamentos.icon}</span>
-          <h3>{pagamentos.title}</h3>
-          <p>{pagamentos.text}</p>
+        <div class="pay-copy">
+          <div class="head">
+            <span class="material-symbols-outlined ico" aria-hidden="true">{pagamentos.icon}</span>
+            <h3>{pagamentos.title}</h3>
+            <p>{payment.lead}</p>
+            <p>{payment.text}</p>
+          </div>
+          <ul class="checks">
+            {payment.items.map((i) => (
+              <li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>
+            ))}
+          </ul>
         </div>
-        <div class="vis flow" role="img" aria-label="Exemplo ilustrativo: pagamento aprovado de R$ 150,00 seguido do valor de R$ 145,50 no painel financeiro, já descontada a taxa de 3%">
-          <div class="step" aria-hidden="true">
-            <span class="s-top"><span class="material-symbols-outlined s-ic">credit_card</span>Inscrição</span>
-            <strong class="amount">R$ 150,00</strong>
-            <span class="badge ok"><span class="material-symbols-outlined">check_circle</span>Pagamento aprovado</span>
-          </div>
-          <span class="material-symbols-outlined arrow" aria-hidden="true">arrow_forward</span>
-          <div class="step" aria-hidden="true">
-            <span class="s-top"><span class="material-symbols-outlined s-ic">account_balance</span>Painel financeiro</span>
-            <strong class="amount">R$ 145,50</strong>
-            <span class="badge go"><span class="material-symbols-outlined">schedule</span>Pix: em até 24 h</span>
-          </div>
-          <p class="why" aria-hidden="true">Taxa de 3%: R$ 150,00 − R$ 4,50 = R$ 145,50. Prazo da plataforma de pagamento.</p>
-          <span class="sample">Exemplo ilustrativo</span>
+
+        <div class="pay-vis">
+          {payment.image.src ? (
+            <img src={payment.image.src} width={payment.image.width} height={payment.image.height} loading="lazy" decoding="async" alt={payment.image.alt} />
+          ) : (
+            <div class="slot" role="img" aria-label="Espaço reservado para a captura do painel financeiro">
+              <span class="material-symbols-outlined" aria-hidden="true">account_balance_wallet</span>
+              <span class="slot-title">Painel financeiro</span>
+              <span class="slot-tag">Imagem a inserir</span>
+              <p class="slot-note">{payment.imageNote}</p>
+            </div>
+          )}
         </div>
       </article>
     </div>
@@ -99,8 +105,8 @@ const bars = [38, 52, 44, 66, 58, 80, 72, 92];
     .bento { grid-template-columns: repeat(12, 1fr); gap: var(--spacing-lg); }
     .t-gestao { grid-column: span 7; }
     .t-op { grid-column: span 5; }
-    .t-wl { grid-column: span 5; }
-    .t-pay { grid-column: span 7; }
+    .t-wl { grid-column: span 4; }
+    .t-pay { grid-column: span 8; }
   }
 
   .tile { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: var(--spacing-lg); padding: var(--spacing-xl);
@@ -122,7 +128,7 @@ const bars = [38, 52, 44, 66, 58, 80, 72, 92];
     border-bottom: var(--border-width-thin) solid var(--scene-line); }
   .kpis li:last-child { border-bottom: 0; }
   .k-label { font: var(--site-kicker); letter-spacing: var(--site-kicker-tracking); text-transform: uppercase; color: var(--scene-fg-muted); }
-  .kpis strong { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-gray-50); font-variant-numeric: tabular-nums; }
+  .kpis strong { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--color-gray-50); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .chart { display: flex; align-items: flex-end; gap: var(--spacing-xs); padding-bottom: var(--spacing-md); }
   .chart i { flex: 1; border-radius: var(--radius-control-sm) var(--radius-control-sm) 0 0;
     background: linear-gradient(0deg, color-mix(in oklab, var(--color-brand-500) 35%, transparent), var(--color-brand-500)); }
@@ -138,6 +144,8 @@ const bars = [38, 52, 44, 66, 58, 80, 72, 92];
 
   /* 3. White label: janela de navegador com o topo da página */
   .browser { display: flex; flex-direction: column; background: var(--color-gray-white); }
+  /* Na linha de baixo o cartão de marca acompanha a altura do de pagamentos: a prévia cresce para preencher */
+  @media (min-width: 900px) { .t-wl .vis { height: auto; flex: 1; min-height: 184px; } }
   .bar { flex: none; display: flex; align-items: center; gap: var(--spacing-xs); padding: var(--spacing-xs) var(--spacing-sm); background: var(--color-gray-800); }
   .bar i { width: var(--spacing-xs); height: var(--spacing-xs); border-radius: var(--radius-full); background: var(--color-gray-600); }
   .page { position: relative; flex: 1; min-height: 0; overflow: hidden; }
@@ -166,4 +174,27 @@ const bars = [38, 52, 44, 66, 58, 80, 72, 92];
     .dash { height: auto; grid-template-columns: 1fr; }
     .chart { height: 72px; padding-bottom: 0; }
   }
+
+  /* 4. Pagamentos e repasses: cartão em destaque */
+  .t-pay { gap: var(--spacing-xl);
+    border-color: color-mix(in oklab, var(--color-brand-500) 60%, var(--scene-line));
+    background: radial-gradient(44vmax 22vmax at 100% 0%, color-mix(in oklab, var(--color-brand-500) 18%, transparent), transparent 70%), var(--color-gray-900);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-500) 22%, transparent), 0 24px 48px -28px color-mix(in oklab, var(--color-brand-500) 45%, transparent); }
+  .t-pay h3 { font: var(--text-heading-4); letter-spacing: var(--text-heading-4-tracking); }
+  .t-pay .head { gap: var(--spacing-sm); }
+  /* As duas frases de apoio seguem o mesmo nível de subtítulo dos outros cartões (mesmo estilo de .tile p) */
+  .pay-copy { display: grid; gap: var(--spacing-lg); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-sm); }
+  @media (min-width: 1100px) { .checks { grid-template-columns: 1fr 1fr; column-gap: var(--spacing-lg); } }
+  .checks li { display: flex; align-items: flex-start; gap: var(--spacing-sm); font: var(--text-body-s); color: var(--scene-fg); }
+  .checks .material-symbols-outlined { flex: none; color: var(--color-brand-400); font-size: var(--spacing-lg); }
+  .pay-vis { margin-top: auto; }
+  .pay-vis img { display: block; width: 100%; height: auto; border-radius: var(--radius-control); border: var(--border-width-thin) solid var(--scene-line); }
+  /* Espaço reservado da captura do painel financeiro (some quando houver a imagem) */
+  .slot { display: grid; justify-items: center; align-content: center; gap: var(--spacing-xs); min-height: 200px; padding: var(--spacing-lg); text-align: center;
+    border: var(--border-width-thin) dashed var(--color-gray-500); border-radius: var(--radius-control); background: var(--scene-bg); }
+  .slot > .material-symbols-outlined { font-size: var(--spacing-2xl); color: var(--color-brand-500); }
+  .slot-title { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+  .slot-tag { font: var(--site-kicker); letter-spacing: var(--site-kicker-tracking); text-transform: uppercase; color: var(--color-brand-400); }
+  .slot .slot-note { margin-top: var(--spacing-sm); max-width: 44ch; color: var(--scene-fg-muted); font: var(--text-body-s); }
 </style>

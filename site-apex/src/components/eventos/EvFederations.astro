@@ -1,0 +1,65 @@
+---
+import { federations } from '../../data/eventos';
+const { title, lead, text, closing, panelTitle, ecosystemTitle, actions, ecosystem } = federations;
+---
+<section class="fd section" aria-labelledby="fd-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 id="fd-title" class="title">{title}</h2>
+      <p class="lead">{lead}</p>
+      <p class="txt">{text}</p>
+      <p class="note apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">hub</span>{closing}</p>
+    </div>
+
+    <!-- A federação no centro do que faz na plataforma e, abaixo, quem se integra a ela -->
+    <div class="panel" data-reveal>
+      <h3 class="p-title"><span class="material-symbols-outlined" aria-hidden="true">account_balance</span>{panelTitle}</h3>
+      <ul class="actions">
+        {actions.map((a) => (
+          <li><span class="chip" aria-hidden="true"><span class="material-symbols-outlined">{a.icon}</span></span>{a.label}</li>
+        ))}
+      </ul>
+      <div class="eco">
+        <h4 class="eco-label">{ecosystemTitle}</h4>
+        <ul class="pills">
+          {ecosystem.map((e) => (<li>{e}</li>))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Seção clara (gray-50): vem depois do preto de "Gestão desportiva" e antes do cinza escuro de "Eventos reais" */
+  .fd { background: var(--color-gray-50); color: var(--color-gray-900);
+    --scene-fg: var(--color-gray-900); --scene-fg-muted: var(--color-gray-600); --scene-line: var(--color-gray-200); }
+  .grid { display: grid; gap: var(--spacing-3xl); align-items: center; }
+  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1fr; gap: var(--spacing-4xl); } }
+
+  /* Coluna esquerda: título um pouco menor, mais respiro até os parágrafos; o destaque é complementar */
+  .copy { display: grid; gap: var(--spacing-md); align-content: start; }
+  .copy .title { font-size: clamp(28px, 3vw, 40px); margin-bottom: var(--spacing-sm); }
+  .lead, .txt { margin: 0; font: var(--site-lead); max-width: 52ch; }
+  .lead { color: var(--scene-fg); }
+  .txt { color: var(--scene-fg-muted); }
+  .note { margin: var(--spacing-md) 0 0; max-width: 52ch; }
+
+  /* Painel: os recursos para federações são o foco */
+  .panel { display: grid; gap: var(--spacing-lg); padding: var(--spacing-xl); border: var(--border-width-thin) solid var(--color-gray-600); border-radius: var(--radius-card); background: var(--color-gray-800);
+    color: var(--color-gray-50); --scene-fg: var(--color-gray-50); --scene-fg-muted: var(--color-gray-300); --scene-line: var(--color-gray-600); }
+  .p-title { margin: 0; display: flex; align-items: center; gap: var(--spacing-sm); font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+  .p-title .material-symbols-outlined { color: var(--color-brand-400); font-size: var(--spacing-xl); }
+  /* Recursos soltos no painel: sem cartão e sem linhas, só o ícone e o texto */
+  .actions { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-md) var(--spacing-xl); grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .actions { grid-template-columns: 1fr 1fr; } }
+  .actions li { display: flex; align-items: center; gap: var(--spacing-md); font: var(--text-body-m); line-height: 1.35; }
+  .chip { flex: none; display: grid; place-items: center; width: calc(var(--spacing-xl) + var(--spacing-xs)); height: calc(var(--spacing-xl) + var(--spacing-xs)); border-radius: var(--radius-control);
+    background: color-mix(in oklab, var(--color-brand-500) 18%, transparent); color: var(--color-brand-400); }
+  .chip .material-symbols-outlined { font-size: var(--spacing-lg); }
+
+  /* Participantes: separados dos recursos por uma divisória; etiquetas com contorno laranja que quebram de linha sem cortes */
+  .eco { display: grid; gap: var(--spacing-md); padding-top: var(--spacing-lg); border-top: var(--border-width-thin) dashed var(--color-gray-500); }
+  .eco-label { margin: 0; font: var(--text-body-m); font-weight: 500; color: var(--scene-fg); }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--spacing-sm); }
+  .pills li { max-width: 100%; padding: var(--spacing-2xs) var(--spacing-md); border: var(--border-width-thin) solid var(--color-brand-500); border-radius: var(--radius-pill); color: var(--scene-fg); font: var(--text-body-s); }
+</style>

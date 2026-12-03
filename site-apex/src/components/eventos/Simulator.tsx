@@ -37,6 +37,10 @@ interface Props {
   highVolumePercent: number;
   /** Até quantas inscrições vale a taxa de menor volume (acima disso vale a de maior volume). Critério ainda a confirmar. */
   volumeThreshold: number;
+  /** Faixa em que a pessoa ajusta a taxa por ingresso, com um slider (ex.: de 3% a 8%). Fora dessa faixa não é possível digitar. Substitui a regra por volume. */
+  percentRange?: { min: number; max: number; step: number };
+  /** Taxa do Apex fixa (em %): sem slider; a calculadora usa sempre esse valor. Tem prioridade sobre as demais regras. */
+  fixedPercent?: number;
   /** Valor máximo do slider de valor (em reais); passa disso, o slider cresce para caber o que for digitado. */
   priceMax?: number;
   /** Taxa (em %) do meio de pagamento (Pagar.me), por forma de pagamento. Soma-se à taxa do Apex. */
@@ -83,9 +87,11 @@ function parseMoney(raw: string): number {
  *  - "Quero receber": o valor que se quer receber é informado e a calculadora mostra quanto cobrar para chegar nele.
  * É só uma estimativa: não considera outras tarifas, impostos ou custos.
  */
-export default function Simulator({ lowVolumePercent, highVolumePercent, volumeThreshold, priceMax = PRICE_BASE.max, gateway = GATEWAY_DEFAULT, copy = EVENT_COPY }: Props) {
+export default function Simulator({ lowVolumePercent, highVolumePercent, volumeThreshold, percentRange, fixedPercent, priceMax = PRICE_BASE.max, gateway = GATEWAY_DEFAULT, copy = EVENT_COPY }: Props) {
   const [mode, setMode] = useState<Mode>('cobrar');
   const [method, setMethod] = useState<Method>('pix');
+  // Taxa por ingresso ajustável: começa em 5% (dentro da faixa)
+  const [apexPick, setApexPick] = useState(percentRange ? clamp(5, percentRange.min, percentRange.max) : 0);
   const [qtyRaw, setQtyRaw] = useState('200');
   const [priceRaw, setPriceRaw] = useState('150,00'); // modo "cobrar"
   const [wantRaw, setWantRaw] = useState('150,00'); // modo "receber"
@@ -114,7 +120,8 @@ export default function Simulator({ lowVolumePercent, highVolumePercent, volumeT
     setPriceMaxNow(n > priceMax ? niceCeil(n * 1.25) : priceMax);
   };
 
-  const percent = qty > volumeThreshold ? highVolumePercent : lowVolumePercent; // taxa do Apex
+  // Taxa do Apex: a fixa, a ajustada no slider (sempre dentro da faixa) ou a da faixa de volume
+  const percent = fixedPercent ?? (percentRange ? clamp(apexPick, percentRange.min, percentRange.max) : qty > volumeThreshold ? highVolumePercent : lowVolumePercent);
   const gatewayPercent = method === 'pix' ? gateway.pix : gateway.card; // taxa do meio de pagamento (Pagar.me)
   const rate = (percent + gatewayPercent) / 100; // as duas taxas somadas
 
@@ -179,6 +186,22 @@ export default function Simulator({ lowVolumePercent, highVolumePercent, volumeT
           />
           <div className={styles.ends}><span>{brl.format(PRICE.min)}</span><span>{brl.format(PRICE.max)}</span></div>
         </div>
+
+        {percentRange && fixedPercent === undefined && (
+          <div className={styles.control}>
+            <div className={styles.head}>
+              <label htmlFor="sim-percent">Taxa por ingresso</label>
+              <output htmlFor="sim-percent" className={styles.fixedValue}>{pctFmt.format(percent)}%</output>
+            </div>
+            <input
+              id="sim-percent" className={styles.range} type="range" min={percentRange.min} max={percentRange.max} step={percentRange.step}
+              value={percent} style={{ ['--p' as string]: pct(percent, { min: percentRange.min, max: percentRange.max }) }}
+              aria-valuetext={`${pctFmt.format(percent)}%`}
+              onChange={(e) => setApexPick(clamp(Number(e.target.value), percentRange.min, percentRange.max))}
+            />
+            <div className={styles.ends}><span>{pctFmt.format(percentRange.min)}%</span><span>{pctFmt.format(percentRange.max)}%</span></div>
+          </div>
+        )}
       </div>
 
       <div className={styles.choices}>

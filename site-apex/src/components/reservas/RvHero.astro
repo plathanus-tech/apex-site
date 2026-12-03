@@ -2,16 +2,14 @@
 import { Button } from '@ds';
 import Win from '../eventos/Win.astro';
 import { hero } from '../../data/reservas';
-// Cada frase do subtítulo vira uma linha no desktop (a primeira termina em "plataforma.")
-const sentences = hero.lead.split(/(?<=\.)\s+/);
 ---
 <section class="hero" aria-labelledby="rv-hero-title">
   <div class="glow" aria-hidden="true"></div>
 
   <div class="wrap">
     <div class="copy">
-      <h1 id="rv-hero-title" class="h1">{hero.title}</h1>
-      <p class="lead">{sentences.map((t, i) => (<><span class="s">{t}</span>{i < sentences.length - 1 ? ' ' : ''}</>))}</p>
+      <h1 id="rv-hero-title" class="h1">{hero.titleLines.map((l, i) => (<><span class="l">{l}</span>{i < hero.titleLines.length - 1 ? ' ' : ''}</>))}</h1>
+      <p class="lead">{hero.lead}</p>
     </div>
 
     <!-- Só o sistema: a tela real da agenda de reservas, grande -->
@@ -24,7 +22,17 @@ const sentences = hero.lead.split(/(?<=\.)\s+/);
       </div>
     </div>
 
-    <!-- Ordem no código: texto, tela, botão (celular). No desktop o botão sobe para logo abaixo do texto, via "order" -->
+    <!-- Pontos de destaque, depois o botão -->
+    <ul class="diffs">
+      {hero.points.map((d) => (
+        <li>
+          <span class="ibox" aria-hidden="true"><span class="material-symbols-outlined">{d.icon}</span></span>
+          <span class="dtxt">{d.label}</span>
+        </li>
+      ))}
+    </ul>
+
+    <!-- Ordem no código: texto, tela, pontos, botão (celular). No desktop os pontos e o botão sobem para logo abaixo do texto, via "order" -->
     <div class="cta"><Button href="#contato">{hero.cta}</Button></div>
   </div>
 </section>
@@ -41,16 +49,28 @@ const sentences = hero.lead.split(/(?<=\.)\s+/);
   .wrap { display: flex; flex-direction: column; align-items: center; }
   .copy { display: grid; justify-items: center; }
   .h1 { margin: 0; max-width: 30ch; font: var(--site-title); font-size: clamp(32px, 4.4vw, 60px); letter-spacing: var(--site-title-tracking); text-wrap: balance; }
+  /* Um texto só (frase de abertura e parágrafo) */
   .lead { max-width: 52ch; }
-  /* Desktop: o subtítulo é mais largo, para a primeira linha terminar em "plataforma." */
-  @media (min-width: 900px) { .lead { max-width: 76ch; } .lead .s { display: block; } }
+  @media (min-width: 900px) { .lead { max-width: 80ch; } .h1 { max-width: none; } .h1 .l { display: block; } }
   .cta { margin-top: var(--spacing-xl); }
+
+  /* Cinco destaques com ícone (mesmo estilo dos da página de Eventos) */
+  .diffs { list-style: none; margin: var(--spacing-2xl) 0 0; padding: 0; display: grid; gap: var(--spacing-lg); text-align: left; }
+  .diffs li { display: flex; align-items: center; gap: var(--spacing-md); }
+  .ibox { flex: none; width: var(--spacing-xl); height: var(--spacing-xl); border-radius: var(--radius-control); display: grid; place-items: center;
+    background: color-mix(in oklab, var(--color-brand-500) 14%, transparent); border: var(--border-width-thin) solid color-mix(in oklab, var(--color-brand-500) 40%, transparent); }
+  .ibox .material-symbols-outlined { font-size: var(--font-size-xl); color: var(--color-brand-500); }
+  .dtxt { font: var(--text-body-s); font-weight: var(--font-weight-label); color: var(--scene-fg); max-width: 28ch; }
+  @media (min-width: 700px) and (max-width: 899px) { .diffs { grid-template-columns: repeat(2, auto); justify-content: center; } }
+  @media (min-width: 900px) { .diffs { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--spacing-md) var(--spacing-xl); margin-top: var(--spacing-xl); } }
+  /* Telas largas: os cinco destaques em uma linha só */
+  @media (min-width: 1200px) { .diffs { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; width: min(1120px, 100%); gap: var(--spacing-lg); } }
   /* Celular: botão na largura toda do conteúdo (respeita o padding da tela) */
   @media (max-width: 599px) { .cta { width: 100%; } .cta :global(a) { display: flex; width: 100%; justify-content: center; } }
 
   .stage { position: relative; width: 100%; max-width: 1120px; margin: var(--spacing-xl) auto 0; text-align: left; }
   /* Desktop: o botão fica logo abaixo do texto, antes da tela (no código ele vem depois) */
-  @media (min-width: 900px) { .cta { order: 1; } .stage { order: 2; margin-top: var(--spacing-3xl); } }
+  @media (min-width: 900px) { .diffs { order: 1; } .cta { order: 2; } .stage { order: 3; margin-top: var(--spacing-3xl); } }
   .screen { position: relative; width: 100%; margin: 0 auto; }
   .screen :global(.win) { aspect-ratio: auto; }
   .screen :global(.body img) { height: auto; }
@@ -64,7 +84,7 @@ const sentences = hero.lead.split(/(?<=\.)\s+/);
 
   /* Desktop: a tela avança sobre a seção de baixo, e o fundo desce em gradiente até a cor dela */
   @media (min-width: 900px) {
-    .screen { width: 88%; margin-bottom: calc(var(--rv-overlap) * -1); }
+    .screen { width: 76%; margin-bottom: calc(var(--rv-overlap) * -1); }
     /* Quanto "Categorias" (a ~74% da altura da imagem) fica abaixo do fim do hero */
     .hero { --cat-off: max(0px, calc(var(--rv-overlap) * 0.434 - var(--spacing-3xl))); }
     /* O fundo escurece levemente em direção ao preto e só chega ao gray-800 na altura de "Categorias" na imagem (um pouco abaixo do fim do hero) */
@@ -85,4 +105,7 @@ const sentences = hero.lead.split(/(?<=\.)\s+/);
         color-mix(in oklab, var(--color-gray-800) 97.2%, transparent) 90%,
         color-mix(in oklab, var(--color-gray-800) 100%, transparent) 100%); }
   }
+
+  /* A seção seguinte é clara: o degradê escuro que descia sobre ela sai, e o topo termina no preto do site */
+  .hero::after { display: none; }
 </style>

@@ -1,0 +1,100 @@
+---
+// Demonstração em 3 telas reais do sistema: agenda → detalhe da corrida → detalhe da reserva.
+// O cursor clica num horário (zoom), depois no olho da primeira reserva. Toca só enquanto está visível, com botão de pausa (como os outros vídeos).
+interface Props { agenda: string; corrida: string; reserva: string; alt: string }
+const { agenda, corrida, reserva, alt } = Astro.props;
+---
+<div class="drill" data-drill data-step="0">
+    <div class="stage" role="img" aria-label={alt}>
+      <div class="zoom">
+        <img class="s s0" src={agenda} width="1400" height="693" loading="lazy" decoding="async" alt="" />
+        <span class="ring" aria-hidden="true"></span>
+      </div>
+      <img class="s s1" src={corrida} width="1440" height="713" loading="lazy" decoding="async" alt="" />
+      <img class="s s2" src={reserva} width="1440" height="713" loading="lazy" decoding="async" alt="" />
+      <svg class="cursor" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <circle class="ripple" cx="5" cy="3" r="3" />
+        <path d="M5 3l14 7.5-6 1.8-2.4 6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round" />
+      </svg>
+    </div>
+  <button type="button" class="toggle" data-toggle aria-label="Pausar demonstração">
+    <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+  </button>
+</div>
+
+<style>
+  .drill { position: relative; }
+  .stage { position: relative; aspect-ratio: 1440 / 713; overflow: hidden; border-radius: var(--radius-card); background: var(--color-gray-white); }
+  .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+  .zoom { position: absolute; inset: 0; transform-origin: 48.7% 75.8%; transition: transform 1.2s cubic-bezier(.65, 0, .35, 1), opacity .7s ease; }
+  .s1, .s2 { opacity: 0; transition: opacity .6s ease; }
+  /* horário 13:00 – 13:15 do dia 7, em destaque quando o zoom chega nele */
+  .ring { position: absolute; left: 43.7%; top: 72.2%; width: 9.9%; height: 7%; border-radius: 4px; opacity: 0; transition: opacity .4s ease .7s;
+    box-shadow: 0 0 0 2px var(--color-brand-500), 0 0 0 7px color-mix(in oklab, var(--color-brand-500) 30%, transparent); }
+  .cursor { position: absolute; z-index: 2; left: 70%; top: 74%; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .35)); transition: left .9s cubic-bezier(.45, 0, .2, 1), top .9s cubic-bezier(.45, 0, .2, 1), opacity .4s ease; pointer-events: none; overflow: visible; }
+  .ripple { fill: color-mix(in oklab, var(--color-brand-500) 55%, transparent); opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .drill.click .ripple { animation: rv-click .55s ease-out; }
+  @keyframes rv-click { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(5); } }
+
+  /* etapa 1: zoom no horário */
+  [data-step='1'] .zoom { transform: scale(2.6); }
+  [data-step='1'] .ring { opacity: 1; }
+  [data-step='1'] .cursor { left: 49.4%; top: 76.4%; }
+  /* etapa 2: detalhe da corrida, cursor no olho da primeira reserva */
+  [data-step='2'] .zoom { transform: scale(3.6); opacity: 0; }
+  [data-step='2'] .s1 { opacity: 1; }
+  [data-step='2'] .cursor { left: 92.6%; top: 88.4%; }
+  /* etapa 3: detalhe da reserva */
+  [data-step='3'] .zoom { opacity: 0; }
+  [data-step='3'] .s1 { opacity: 0; }
+  [data-step='3'] .s2 { opacity: 1; }
+  [data-step='3'] .cursor { left: 92.6%; top: 88.4%; opacity: 0; }
+
+  .toggle { position: absolute; right: var(--spacing-md); bottom: var(--spacing-md); z-index: 3; display: grid; place-items: center; cursor: pointer;
+    width: var(--control-height-md); height: var(--control-height-md); padding: 0; border-radius: var(--radius-full);
+    border: var(--border-width-thin) solid var(--color-gray-600); background: color-mix(in oklab, var(--color-gray-900) 60%, transparent); color: var(--color-gray-white); }
+  .toggle:hover { background: var(--color-gray-900); }
+  .toggle:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zoom, .s1, .s2, .cursor, .ring { transition: none; }
+    .drill.click .ripple { animation: none; }
+  }
+</style>
+
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // [etapa, tempo em ms]; no meio da etapa 1 e da 2 o cursor "clica"
+  const plan: [number, number, number?][] = [[0, 1800], [1, 3000, 2200], [2, 3200, 2300], [3, 4200]];
+  document.querySelectorAll<HTMLElement>('[data-drill]').forEach((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]');
+    const icon = toggle?.querySelector('.material-symbols-outlined');
+    let timers: number[] = [];
+    let idx = 0;
+    let playing = false;
+    let userPaused = false;
+    const sync = () => {
+      toggle?.setAttribute('aria-label', playing ? 'Pausar demonstração' : 'Reproduzir demonstração');
+      if (icon) icon.textContent = playing ? 'pause' : 'play_arrow';
+    };
+    const clear = () => { timers.forEach(clearTimeout); timers = []; root.classList.remove('click'); };
+    const click = () => { root.classList.remove('click'); void root.offsetWidth; root.classList.add('click'); };
+    const run = (i: number) => {
+      idx = i;
+      const [n, hold, clickAt] = plan[i];
+      root.dataset.step = String(n);
+      if (clickAt) timers.push(window.setTimeout(click, clickAt));
+      timers.push(window.setTimeout(() => run((i + 1) % plan.length), hold));
+    };
+    const play = () => { if (playing) return; playing = true; clear(); run(idx); sync(); };
+    const pause = () => { if (!playing) return; playing = false; clear(); sync(); };
+    toggle?.addEventListener('click', () => { if (playing) { userPaused = true; pause(); } else { userPaused = false; play(); } });
+    sync();
+    // Com "reduzir movimento" não toca sozinho: fica no primeiro quadro e a pessoa aperta o botão para ver
+    if (calm) return;
+    // Toca só enquanto está visível; quem pausou no botão não tem a demonstração retomada sozinha
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!userPaused) play(); } else { pause(); idx = 0; root.dataset.step = '0'; }
+    }, { threshold: 0.5 }).observe(root);
+  });
+</script>

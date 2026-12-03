@@ -1,0 +1,76 @@
+---
+// Versão B: junta "A informação certa para quem precisa dela" com "Uma plataforma para todos os envolvidos na competição" em uma seção só
+import { audience, infoShare } from '../../data/eventos';
+const byId = (ids: string[]) => infoShare.roles.filter((r) => ids.includes(r.id));
+// Para cada público do cartão, o que a lista "A informação certa para quem precisa dela" diz sobre ele
+const shared: Record<string, ReturnType<typeof byId>> = {
+  'Narradores e equipes de transmissão': byId(['narradores']),
+  'Federações': byId(['federacoes']),
+  'Fornecedores': byId(['motores', 'pneus', 'combustivel']),
+  'Comissários técnicos': byId(['comissarios']),
+  'Comissários desportivos': byId(['comissarios']),
+};
+---
+<section class="au section" aria-labelledby="au-title">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="au-title" class="title">{audience.title}</h2>
+      <p class="sub">{infoShare.title}</p>
+      <p class="lead">{infoShare.lead}</p>
+      <p class="txt">{infoShare.text}</p>
+    </header>
+
+    <ul class="grid">
+      {audience.items.map((i) => (
+        <li class="card" data-reveal>
+          <span class="material-symbols-outlined ico" aria-hidden="true">{i.icon}</span>
+          <h3>{i.title}</h3>
+          <p>{i.text}</p>
+          {shared[i.title] && (
+            <div class="shared">
+              <p class="s-label">Informação compartilhada</p>
+              <ul class="subs">
+                {shared[i.title].map((r) => (
+                  <li>
+                    <span class="material-symbols-outlined" aria-hidden="true">{r.icon}</span>
+                    <span>{shared[i.title].length > 1 && <strong>{r.title.replace('Fornecedores de ', '')}: </strong>}{r.text}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .au { background: var(--color-gray-800); }
+  .au .wrap { display: grid; gap: var(--spacing-2xl); }
+  .head { display: grid; gap: var(--spacing-md); }
+  .sub { margin: 0; font: var(--text-heading-5); letter-spacing: var(--text-heading-5-tracking); color: var(--color-brand-400); }
+  .lead, .txt { margin: 0; font: var(--site-lead); max-width: 72ch; }
+  .lead { color: var(--scene-fg); }
+  .txt { color: var(--scene-fg-muted); }
+
+  .grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-md); grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .grid { grid-template-columns: repeat(2, 1fr); gap: var(--spacing-lg); }
+    .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  }
+  .card { display: grid; align-content: start; gap: var(--spacing-xs); padding: var(--spacing-lg);
+    border: var(--border-width-thin) solid var(--scene-line); border-radius: var(--radius-card); background: var(--color-gray-900);
+    transition: border-color var(--transition-normal); }
+  .card:hover { border-color: var(--color-brand-500); }
+  .ico { font-size: var(--spacing-xl); color: var(--color-brand-400); margin-bottom: var(--spacing-sm); }
+  .card h3 { margin: 0; font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); }
+  .card p { margin: 0; color: var(--scene-fg-muted); font: var(--text-body-m); max-width: 60ch; }
+  /* Informação compartilhada com cada público (da lista "A informação certa para quem precisa dela") */
+  .shared { margin-top: var(--spacing-sm); padding-top: var(--spacing-md); border-top: var(--border-width-thin) solid var(--scene-line); display: grid; gap: var(--spacing-xs); }
+  .card .s-label { margin: 0; font: var(--site-kicker); letter-spacing: var(--site-kicker-tracking); text-transform: uppercase; color: var(--color-brand-400); }
+  .subs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-sm); }
+  .subs li { display: flex; align-items: flex-start; gap: var(--spacing-sm); font: var(--text-body-s); color: var(--scene-fg-muted); }
+  .subs .material-symbols-outlined { flex: none; color: var(--color-brand-400); font-size: var(--spacing-lg); }
+  .subs strong { color: var(--scene-fg); font-weight: var(--font-weight-label); }
+</style>

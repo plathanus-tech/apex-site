@@ -2,25 +2,38 @@
  * Conteúdo da página Apex Reservas. Só entra aqui o que já está confirmado; o que ainda é exemplo ou está a confirmar
  * vem marcado como [a confirmar] ou como placeholder.
  */
-import { gatewayFees } from './eventos';
+import { pricing as eventosPricing } from './eventos';
 
 export const hero = {
-  title: 'Simplifique as reservas da sua operação',
-  lead: 'Gerencie veículos, pistas, horários e reservas em uma única plataforma. Do kartódromo às experiências com carros e outros veículos.',
-  cta: 'Solicitar demonstração',
+  title: 'Mais reservas. Mais controle. Mais oportunidades para o seu negócio.',
+  // No desktop, "Mais oportunidades para o seu negócio." vai para a segunda linha
+  titleLines: ['Mais reservas. Mais controle.', 'Mais oportunidades para o seu negócio.'],
+  // Um texto só: a frase de abertura e o parágrafo juntos
+  lead: 'A plataforma completa de gestão comercial, operacional e financeira para kartódromos, kart rental e experiências de pilotagem. Gerencie suas pistas, traçados, veículos e baterias, comercialize reservas individuais ou fechadas, venda produtos e serviços adicionais e acompanhe seus recebimentos em uma única plataforma.',
+  points: [
+    { icon: 'schedule', label: 'Reservas online 24 horas por dia' },
+    { icon: 'route', label: 'Gestão de múltiplas pistas, traçados e veículos' },
+    { icon: 'groups', label: 'Baterias individuais e fechadas com gestão de convidados' },
+    { icon: 'payments', label: 'Pagamentos, recebimentos, resgates e estornos' },
+    { icon: 'language', label: 'Site de reservas personalizado com sua marca' },
+  ],
+  cta: 'Solicitar uma demonstração',
 };
 
 export const booking = {
-  title: 'Suas experiências disponíveis para reserva online',
-  lead: 'Ofereça um site com a cor e o logo da sua marca, onde seus clientes consultam horários, escolhem a experiência e pagam online. Tudo organizado em uma única plataforma.',
-  note: 'As reservas também podem ser feitas presencialmente, pelo próprio estabelecimento.',
-  points: [
-    { title: 'Horários em tempo real', text: 'Seu cliente vê o que está livre e reserva na hora, sem esperar o atendimento.' },
-    { title: 'Escolha pela disponibilidade', text: 'Ele seleciona experiência, data e horário entre as opções disponíveis.' },
-    { title: 'Reserva e pagamento no site', text: 'Tudo concluído online, com pagamento integrado.' },
-    { title: 'Tudo organizado na sua agenda', text: 'As reservas confirmadas entram automaticamente na plataforma.' },
-    { title: 'Financeiro no painel', text: 'Acompanhe seus recebimentos e valores disponíveis para saque, conforme os prazos de processamento do pagamento.' },
+  title: 'Sua pista sempre aberta para novas reservas',
+  lead: 'Transforme sua presença digital em um canal de vendas disponível 24 horas por dia, sete dias por semana.',
+  text: 'Com o Apex Reservas, seu estabelecimento possui uma página de reservas personalizada com sua identidade visual, permitindo que os clientes consultem experiências, escolham horários, contratem serviços adicionais e realizem pagamentos online.',
+  items: [
+    'Página de reservas personalizada com sua marca',
+    'Consulta de horários e disponibilidade em tempo real',
+    'Comercialização de diferentes experiências de pilotagem',
+    'Reservas individuais e baterias fechadas',
+    'Pagamentos online por Pix e cartão de crédito',
+    'Comercialização de produtos e locação de equipamentos',
+    'Integração das reservas com a agenda do estabelecimento',
   ],
+  closing: 'Reduza a dependência de atendimentos por telefone e WhatsApp e permita que seus clientes realizem suas reservas com autonomia, a qualquer momento.',
   cta: 'Solicitar demonstração',
 };
 
@@ -51,54 +64,20 @@ export const modalities = {
 
 /**
  * Como a empresa contrata o Apex Reservas. As formas seguem o formato da página de Eventos (abas).
- * Valores de exemplo, a confirmar com o time do Apex: 2% por reserva e R$ 449/mês (o mesmo plano Evento + Reservas de Eventos).
+ * As três formas (Reservas, Por evento e Mensalidade fixa) vêm de src/data/eventos.ts, com "Reservas" em primeiro.
  */
 export const pricing = {
-  title: 'Como contratar o Apex Reservas',
+  title: 'Uma solução que acompanha o crescimento do seu negócio',
+  paragraphs: [
+    'Tenha acesso a uma plataforma especializada na gestão de reservas e experiências de pilotagem, com condições comerciais adequadas à realidade da sua operação.',
+    'Conheça nossas modalidades de contratação, simule os valores das suas reservas e descubra as vantagens de utilizar o Apex Reservas individualmente ou em conjunto com o Apex Eventos.',
+    'Transparência nas taxas, flexibilidade comercial e tecnologia para apoiar o crescimento do seu estabelecimento.',
+  ],
   plans: [
-    {
-      id: 'reservas',
-      name: 'Só Reservas',
-      tagline: 'Pague conforme as reservas',
-      heading: 'Sem mensalidade. Pague conforme as reservas',
-      lead: 'Sem custos fixos para começar. A cobrança é um percentual sobre cada reserva, e você decide se prefere absorvê-lo ou repassá-lo aos clientes.',
-      points: [] as string[],
-      rates: { title: 'Taxa por reserva', items: [{ value: '2%', label: 'Sobre cada reserva' }] },
-      calc: {
-        lowVolumePercent: 2,
-        highVolumePercent: 2,
-        volumeThreshold: 100,
-        priceMax: 1500,
-        gateway: gatewayFees,
-        copy: {
-          title: 'Simule o repasse das suas reservas',
-          lead: 'Informe a quantidade de reservas e o valor médio de cada uma para descobrir quanto receberia.',
-          qty: 'Quantidade de reservas',
-          price: 'Valor médio da reserva',
-          finalPrice: 'Valor final da reserva para o cliente',
-          items: 'reservas',
-          itemValue: 'o valor da reserva',
-          unit: 'reserva',
-        },
-      },
-    },
-    {
-      id: 'eventos-reservas',
-      name: 'Evento + Reservas',
-      tagline: 'Mensalidade fixa',
-      heading: 'Eventos e reservas em uma só solução',
-      lead: 'Para quem organiza eventos e também administra reservas: uma mensalidade fixa, menor do que contratar cada um separadamente.',
-      points: [] as string[],
-      summary: {
-        label: 'Mensalidade fixa (exemplo)',
-        big: 'R$ 449/mês',
-        rows: [
-          { label: 'Eventos', value: 'Ilimitados' },
-          { label: 'Reservas', value: 'Incluídas' },
-          { label: 'Cobrança', value: 'Mensalidade fixa' },
-        ],
-      },
-    },
+    // As duas calculadoras são as mesmas da página de Eventos (src/data/eventos.ts), com "Reservas" em primeiro
+    eventosPricing.plans.find((p) => p.id === 'reservas')!,
+    eventosPricing.plans.find((p) => p.id === 'evento')!,
+    eventosPricing.plans.find((p) => p.id === 'mensalidade')!,
   ],
 };
 
@@ -129,7 +108,18 @@ export const faq = [
 export const faqCta = { text: 'Ainda tem dúvidas? Fale com a nossa equipe.', label: 'Falar com a equipe' };
 
 export const cta = {
-  title: 'Centralize a gestão e as reservas da sua operação',
-  lead: 'Conheça o Apex e organize pistas, veículos, horários e reservas em uma única plataforma.',
-  submit: 'Quero conhecer o Apex',
+  title: 'Leve a gestão do seu kartódromo para o próximo nível',
+  paragraphs: [
+    'Transforme sua operação com uma plataforma especializada em reservas, gestão de pistas, comercialização de experiências e controle financeiro.',
+    'Mais autonomia para seus clientes. Mais eficiência para sua equipe. Mais oportunidades para o seu negócio.',
+    'Conheça o Apex Reservas e descubra como a tecnologia pode transformar a gestão do seu estabelecimento.',
+  ],
+  ask: 'Solicite uma demonstração personalizada.',
+  // Os três destaques da imagem de referência da seção
+  highlights: [
+    { icon: 'trending_up', label: 'Venda mais' },
+    { icon: 'settings', label: 'Gerencie melhor' },
+    { icon: 'groups', label: 'Simplifique a experiência' },
+  ],
+  submit: 'Solicitar demonstração personalizada',
 };

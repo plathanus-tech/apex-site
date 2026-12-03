@@ -43,10 +43,23 @@ export const proof = {
         'A Apex Hub facilitou todo o nosso processo de organização das competições, desde as inscrições dos pilotos até o controle dos pagamentos e da pontuação. Temos tudo o que precisamos em uma única plataforma, de forma simples, prática e organizada, evitando diversos transtornos para quem está à frente dos eventos.',
         'O grande diferencial é ser um sistema simples de utilizar, mas totalmente funcional, além da excelente qualidade do atendimento e suporte da equipe. Com certeza recomendamos a Apex Hub. Na verdade, já recomendamos!',
       ],
+      solution: 'Apex Eventos',
       author: 'Lucian Brandalize',
       role: 'Presidente do Kart Clube Pato Branco – PR',
       image: '/images/depoimentos/lucian-brandalize.webp',
       imageAlt: 'Lucian Brandalize sorrindo na pista, de macacão amarelo e azul, segurando a bandeira do Brasil',
+      imagePos: '60% 20%',
+    },
+    {
+      quote: [
+        'A Apex Hub foi fundamental para a gestão dos nossos campeonatos. O painel financeiro é um grande diferencial, e a plataforma é superintuitiva, facilitando as inscrições dos pilotos. A equipe oferece um atendimento ágil, sempre disposta a solucionar problemas e implementar novas funcionalidades. Recomendo demais pela confiança, capacidade de entregar soluções e credibilidade. São feras!',
+      ],
+      solution: 'Apex Eventos',
+      author: 'Maiara',
+      role: 'Administradora do Parque Kartódromo Joinville – SC',
+      image: '/images/depoimentos/maiara.webp',
+      imageAlt: 'Maiara sorrindo, de camisa branca, segurando um buquê de flores',
+      imagePos: '50% 20%',
     },
   ],
   stats: [

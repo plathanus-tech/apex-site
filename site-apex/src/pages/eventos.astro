@@ -3,16 +3,24 @@ import Base from '../layouts/Base.astro';
 import Modalities from '../components/Modalities.astro';
 import EvHero from '../components/eventos/EvHero.astro';
 import EvPositioning from '../components/eventos/EvPositioning.astro';
-import EvCompare from '../components/eventos/EvCompare.astro';
-import EvJourney from '../components/eventos/EvJourney.astro';
-import EvAthlete from '../components/eventos/EvAthlete.astro';
+import EvAudience from '../components/eventos/EvAudience.astro';
+import EvAudienceUnified from '../components/eventos/EvAudienceUnified.astro';
+import EvInfoShare from '../components/eventos/EvInfoShare.astro';
+import EvChampionship from '../components/eventos/EvChampionship.astro';
+import EvPilot from '../components/eventos/EvPilot.astro';
+import EvSuppliers from '../components/eventos/EvSuppliers.astro';
+import EvTechnical from '../components/eventos/EvTechnical.astro';
+import EvSporting from '../components/eventos/EvSporting.astro';
+import EvFederations from '../components/eventos/EvFederations.astro';
 import EvFeatures from '../components/eventos/EvFeatures.astro';
-import EvSizes from '../components/eventos/EvSizes.astro';
 import EvProof from '../components/eventos/EvProof.astro';
 import EvPricing from '../components/eventos/EvPricing.astro';
 import EvCta from '../components/eventos/EvCta.astro';
 import Faq from '../components/Faq.astro';
 import { faqSampleEventos } from '../data/faq';
+// "A informação certa para quem precisa dela": 'separada' = seção própria depois de "Gestão desportiva" (versão A);
+// 'unificada' = junta com "Uma plataforma para todos os envolvidos na competição", no lugar dela (versão B). Para trocar, mude esta linha.
+const INFO_VERSION: 'separada' | 'unificada' = 'unificada';
 ---
 <Base
   title="Apex Eventos | Gestão de eventos automobilísticos"
@@ -20,12 +28,16 @@ import { faqSampleEventos } from '../data/faq';
 >
   <EvHero />
   <EvPositioning />
-  <EvCompare />
-  <EvJourney />
-  <EvAthlete />
+  {INFO_VERSION === 'unificada' ? <EvAudienceUnified /> : <EvAudience />}
+  <EvChampionship />
+  <EvPilot />
   <EvFeatures />
   <Modalities compact />
-  <EvSizes />
+  <EvSuppliers />
+  <EvTechnical />
+  <EvSporting />
+  <EvFederations />
+  {INFO_VERSION === 'separada' && <EvInfoShare />}
   <EvProof />
   <EvPricing />
 

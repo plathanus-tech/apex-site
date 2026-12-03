@@ -91,8 +91,10 @@ export default function ContactForm({ endpoint, solutions, defaultSolutions = []
                 }}
               />
               <span className={styles.head}>
-                <span className={`material-symbols-outlined ${styles.ico}`} aria-hidden="true">{s.icon}</span>
+                <span className={styles.label}>
+                  <span className={`material-symbols-outlined ${styles.ico}`} aria-hidden="true">{s.icon}</span>
                 <span className={styles.title}>{s.title}</span>
+                </span>
                 <span className={styles.check} aria-hidden="true" />
               </span>
             </label>

@@ -1,0 +1,37 @@
+---
+// E-mail recebido: cabeçalho de caixa de entrada (remetente, assunto, destinatário) em volta do corpo da mensagem
+interface Props { src: string; width: number; height: number; alt: string; from: string; subject: string; time: string }
+const { src, width, height, alt, from, subject, time } = Astro.props;
+---
+<article class="mail" aria-label={`E-mail recebido: ${subject}`}>
+  <header class="top">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="box"><span class="material-symbols-outlined" aria-hidden="true">inbox</span>Caixa de entrada</span>
+  </header>
+  <div class="meta">
+    <h4 class="subject">{subject}</h4>
+    <div class="who">
+      <img class="avatar" src="/images/reservas/veloz-race-avatar.webp" width="48" height="48" alt="" aria-hidden="true" />
+      <div class="id"><strong>{from}</strong><span>para mim</span></div>
+      <time class="time">{time}</time>
+    </div>
+  </div>
+  <div class="body"><img src={src} width={width} height={height} loading="lazy" decoding="async" alt={alt} /></div>
+</article>
+
+<style>
+  .mail { background: var(--color-gray-white); color: var(--color-gray-900); border: var(--border-width-thin) solid var(--color-gray-200); border-radius: var(--radius-card); overflow: hidden; box-shadow: 0 12px 32px rgb(0 0 0 / .08); }
+  .top { display: flex; align-items: center; gap: var(--spacing-md); padding: var(--spacing-sm) var(--spacing-md); background: var(--color-gray-100); border-bottom: var(--border-width-thin) solid var(--color-gray-200); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: var(--radius-full); background: var(--color-gray-300); }
+  .box { display: inline-flex; align-items: center; gap: var(--spacing-xs); font: var(--text-body-s); color: var(--color-gray-600); }
+  .box .material-symbols-outlined { font-size: var(--spacing-lg); }
+  .meta { display: grid; gap: var(--spacing-md); padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md); border-bottom: var(--border-width-thin) solid var(--color-gray-200); }
+  .subject { margin: 0; font: var(--text-body-m); font-weight: 700; }
+  .who { display: flex; align-items: center; gap: var(--spacing-md); }
+  .avatar { flex: none; width: var(--spacing-2xl); height: var(--spacing-2xl); border-radius: var(--radius-full); object-fit: cover; background: var(--color-gray-white); border: var(--border-width-thin) solid var(--color-gray-200); }
+  .id { display: grid; min-width: 0; font: var(--text-body-s); }
+  .id span { color: var(--color-gray-600); }
+  .time { margin-left: auto; font: var(--text-body-s); color: var(--color-gray-600); white-space: nowrap; }
+  .body img { display: block; width: 100%; height: auto; }
+</style>

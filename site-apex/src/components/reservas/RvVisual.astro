@@ -1,0 +1,114 @@
+---
+// Parte visual de uma seção da página Apex Reservas: imagem, espaço reservado, cartões, comparação ou passos.
+import type { RvVisual } from '../../data/reservas-secoes';
+import RvVideo from './RvVideo.astro';
+import RvEmail from './RvEmail.astro';
+import RvDrill from './RvDrill.astro';
+interface Props { v: RvVisual }
+const { v } = Astro.props;
+const Self = Astro.self;
+---
+{v.type === 'image' && (
+  <figure>
+    <img src={v.src} width={v.width} height={v.height} loading="lazy" decoding="async" alt={v.alt} />
+    {v.notice && <p class="placeholder-tag rv-notice">{v.notice}</p>}
+  </figure>
+)}
+
+{v.type === 'hotspots' && (
+  <figure class="rv-hot">
+    <img src={v.src} width={v.width} height={v.height} loading="lazy" decoding="async" alt={v.alt} />
+    {v.spots.map((sp) => (
+      <div class={`rv-spot ${sp.side}`} style={`top:${sp.y}%;--x:${sp.x}%`} data-reveal>
+        <span class="dot" aria-hidden="true"></span><span class="line" aria-hidden="true"></span><span class="tag">{sp.label}</span>
+      </div>
+    ))}
+  </figure>
+)}
+
+{v.type === 'slot' && (
+  <div class="rv-slot" role="img" aria-label={`Espaço reservado: ${v.title}`}>
+    <span class="material-symbols-outlined" aria-hidden="true">{v.icon}</span>
+    <span class="s-title">{v.title}</span>
+    <span class="s-tag">Imagem a inserir</span>
+    <p class="rv-notice" style="margin:0;max-width:48ch;color:var(--scene-fg-muted);font:var(--text-body-s)">{v.note}</p>
+  </div>
+)}
+
+{v.type === 'email' && <RvEmail src={v.src} width={v.width} height={v.height} alt={v.alt} from={v.from} subject={v.subject} time={v.time} />}
+
+{v.type === 'drill' && <RvDrill agenda={v.agenda} corrida={v.corrida} reserva={v.reserva} alt={v.alt} />}
+
+{v.type === 'video' && <RvVideo src={v.src} poster={v.poster} width={v.width} height={v.height} label={v.label} alt={v.alt} />}
+
+{v.type === 'cards' && (
+  <ul class={`rv-cards cols-${v.cols}`}>
+    {v.cards.map((c) => (
+      <li class="rv-card" data-reveal>
+        {c.image && (c.contain
+          ? <img class={c.contain ? 'photo contain' : 'photo'} src={`/images/reservas/${c.image}.webp`} alt={c.alt ?? ''} width="460" height="345" loading="lazy" decoding="async" style={c.pos ? `object-position:${c.pos}` : undefined} />
+          : <div class="rv-ph"><img class={c.contain ? 'photo contain' : 'photo'} src={`/images/reservas/${c.image}.webp`} alt={c.alt ?? ''} width="460" height="345" loading="lazy" decoding="async" style={c.pos ? `object-position:${c.pos}` : undefined} /></div>)}
+        <div class="body">
+          {c.icon && <span class="material-symbols-outlined ico" aria-hidden="true">{c.icon}</span>}
+          {c.image && !c.contain && <span class="rv-bar" aria-hidden="true"></span>}
+          <h3>{c.title}</h3>
+          {c.sub && <p class="sub">{c.sub}</p>}
+          {c.texts?.map((t) => <p class="t">{t}</p>)}
+          {c.items && (
+            <ul class="rv-checks" aria-label={c.listTitle}>
+              {c.listTitle && <li class="list-title" aria-hidden="true">{c.listTitle}</li>}
+              {c.items.map((i) => (<li><span class="material-symbols-outlined" aria-hidden="true">check</span>{i}</li>))}
+            </ul>
+          )}
+          {c.link && <a class="more" href={c.link.href}>{c.link.label} <span class="material-symbols-outlined" aria-hidden="true" style="font-size:1em;vertical-align:-0.15em">north_east</span></a>}
+        </div>
+      </li>
+    ))}
+  </ul>
+)}
+
+{v.type === 'compare' && (
+  <div class="rv-duo">
+    <div class="rv-side rv-without" data-reveal>
+      <p class="rv-tag">{v.left.title}</p>
+      <ul class="rv-mess">{v.left.items.map((i) => (<li><span class="material-symbols-outlined ic" aria-hidden="true">close</span>{i}</li>))}</ul>
+    </div>
+    <div class="rv-arrow" aria-hidden="true"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="rv-side rv-with" data-reveal>
+      <p class="rv-tag brand">{v.right.title}</p>
+      <ul class="rv-clean">{v.right.items.map((i) => (<li><span class="material-symbols-outlined ic" aria-hidden="true">check</span>{i}</li>))}</ul>
+    </div>
+  </div>
+)}
+
+{v.type === 'steps' && (
+  <>
+    {v.before && <Self v={v.before} />}
+    <section class="rv-jr" data-journey aria-label={v.title} style={`--n:${v.steps.length}`}>
+      <h3 class="rv-jr-title">{v.title}</h3>
+      <ol class="rv-jr-list">
+        {v.steps.map((s, n) => (
+          <li class="rv-jr-step" style={`--i:${n}`}>
+            <span class="rv-jr-chip" aria-hidden="true"><span class="material-symbols-outlined">{s.icon}</span></span>
+            <span class="rv-jr-n">{String(n + 1).padStart(2, '0')}</span>
+            <h4>{s.title}</h4>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+      {v.closing && <p class="rv-closing apex-note"><span class="material-symbols-outlined" aria-hidden="true">verified</span>{v.closing}</p>}
+    </section>
+    {v.after && <Self v={v.after} />}
+    {v.notice && <p class="placeholder-tag rv-notice">{v.notice}</p>}
+  </>
+)}
+
+<script>
+  // Jornada do cliente: as etapas acendem em sequência na primeira vez que a linha do tempo entra na tela
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-journey]').forEach((el) => {
+    if (calm) return; // sem animação: tudo fica aceso
+    el.classList.add('is-anim');
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { el.classList.add('go'); io.disconnect(); } }, { threshold: 0.25 }).observe(el);
+  });
+</script>

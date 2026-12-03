@@ -1,0 +1,99 @@
+---
+import Win from './Win.astro';
+import RvVideo from '../reservas/RvVideo.astro';
+import { championship } from '../../data/eventos';
+const { title, lead, text, items, admin, adminVideo } = championship;
+---
+<section class="ch section" aria-labelledby="ch-title">
+  <div class="wrap grid">
+    <div class="copy">
+      <h2 id="ch-title" class="title">{title}</h2>
+      <p class="lead">{lead}</p>
+      <p class="txt">{text}</p>
+      <ul class="list">
+        {items.map((i) => (
+          <li><span class="chip" aria-hidden="true"><span class="material-symbols-outlined">{i.icon}</span></span>{i.label}</li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Composição em degraus: o painel administrativo de pontuação em cima e, logo abaixo, o que ele publica: a versão mobile e a página pública de classificação -->
+    <div class="stage">
+      <div class="admin">
+        {adminVideo ? (
+          <RvVideo src={adminVideo.src} poster={adminVideo.poster} width={adminVideo.width} height={adminVideo.height} label="Painel administrativo: pontuação" alt={adminVideo.alt} />
+        ) : (
+        <Win label="Painel administrativo: pontuação">
+          {admin.src ? (
+            <img src={admin.src} width={admin.width} height={admin.height} loading="lazy" decoding="async" alt={admin.alt} />
+          ) : (
+            <div class="slot" role="img" aria-label="Espaço reservado para a tela do painel administrativo de pontuação">
+              <span class="material-symbols-outlined" aria-hidden="true">leaderboard</span>
+              <span class="slot-title">Painel administrativo de pontuação</span>
+              <span class="slot-note">Imagem a inserir</span>
+            </div>
+          )}
+        </Win>
+        )}
+      </div>
+
+      <!-- Seta decorativa: o que se registra no painel vai para as páginas públicas -->
+      <span class="flow material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+
+      <div class="public">
+        <div class="phone">
+          <img src="/images/landing-mobile.webp" width="430" height="4864" loading="lazy" decoding="async"
+            alt="A página de campeonato no celular: abertura, progresso da temporada e ranking" />
+        </div>
+        <div class="pub">
+          <Win label="Página pública: classificação do campeonato">
+            <img src="/images/landing-campeonato.webp" width="1366" height="1500" loading="lazy" decoding="async"
+              alt="Exemplo de página pública de um campeonato criada no Apex: abertura com o número de etapas, categorias e pilotos inscritos, etapas com a situação das inscrições, progresso da temporada e ranking" />
+          </Win>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Seção clara (gray-50): textos escuros e linhas claras só aqui dentro */
+  .ch { background: var(--color-gray-50); color: var(--color-gray-900);
+    --scene-fg: var(--color-gray-900); --scene-fg-muted: var(--color-gray-600); --scene-line: var(--color-gray-200); }
+  .grid { display: grid; gap: var(--spacing-3xl); align-items: center; }
+  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1.1fr; gap: var(--spacing-4xl); } }
+
+  .copy { display: grid; gap: var(--spacing-md); align-content: start; }
+  /* Subtítulo: um degrau abaixo do título */
+  .lead { margin: 0; font: var(--text-heading-6); font-weight: 500; letter-spacing: var(--text-heading-6-tracking); color: var(--scene-fg); max-width: 48ch; }
+  .txt { margin: 0; font: var(--site-lead); color: var(--scene-fg-muted); max-width: 52ch; }
+
+  /* Funcionalidades: sem linhas, com respiro entre os itens */
+  .list { list-style: none; margin: var(--spacing-lg) 0 0; padding: 0; display: grid; gap: var(--spacing-md); }
+  .list li { display: flex; align-items: center; gap: var(--spacing-md); font: var(--text-body-m); }
+  .chip { flex: none; display: grid; place-items: center; width: var(--spacing-xl); height: var(--spacing-xl); border-radius: var(--radius-control);
+    background: color-mix(in oklab, var(--color-brand-500) 14%, transparent); color: var(--color-brand-700); }
+  .chip .material-symbols-outlined { font-size: var(--spacing-lg); }
+
+  /* Composição: sem moldura; o painel administrativo em cima e, abaixo, o que o piloto vê, com o celular sobre a tela do computador */
+  .stage { display: grid; gap: var(--spacing-md); min-width: 0; }
+  .stage :global(.lbl) { color: var(--color-gray-300); } /* rótulo legível sobre a barra escura da janela */
+  .admin { width: 84%; }
+  .admin > :global(.win) { height: clamp(200px, 24vw, 280px); }
+  /* Seta decorativa: da mesma cor da seta de "Da inscrição à decisão desportiva" */
+  .flow { justify-self: center; color: var(--color-brand-500); font-size: var(--spacing-xl); opacity: 0.9; pointer-events: none; user-select: none; }
+  .public { position: relative; width: 88%; justify-self: end; padding-bottom: var(--spacing-xl); }
+  .pub :global(.win) { height: clamp(240px, 30vw, 360px); }
+  .phone { position: absolute; left: calc(var(--spacing-xl) * -1); bottom: 0; z-index: 1; width: clamp(110px, 24%, 170px); aspect-ratio: 430 / 880; overflow: hidden;
+    border-radius: 24px; border: 6px solid var(--color-gray-800); background: var(--color-gray-white); box-shadow: var(--shadow-2xl); }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+
+  /* Espaço reservado do painel administrativo (some quando houver a imagem) */
+  .slot { height: 100%; min-height: 180px; display: grid; place-content: center; justify-items: center; gap: var(--spacing-xs); text-align: center; padding: var(--spacing-lg);
+    background: repeating-linear-gradient(135deg, var(--color-gray-100) 0 12px, var(--color-gray-50) 12px 24px); color: var(--scene-fg-muted); }
+  .slot .material-symbols-outlined { font-size: var(--spacing-2xl); color: var(--color-brand-500); }
+  .slot-title { font: var(--text-heading-6); letter-spacing: var(--text-heading-6-tracking); color: var(--scene-fg); }
+  .slot-note { font: var(--text-caption-s); text-transform: uppercase; letter-spacing: var(--site-kicker-tracking); }
+
+  @media (max-width: 599px) { .admin { width: 100%; } .public { width: 100%; } .phone { left: var(--spacing-sm); } }
+</style>

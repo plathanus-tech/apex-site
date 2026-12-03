@@ -1,0 +1,46 @@
+---
+import { suppliers } from '../../data/eventos';
+const { title, lead, text, items, closing } = suppliers;
+---
+<section class="sp section" aria-labelledby="sp-title">
+  <div class="wrap">
+    <div class="copy">
+      <h2 id="sp-title" class="title">{title}</h2>
+      <p class="lead">{lead}</p>
+      <p class="txt">{text}</p>
+
+      <ul class="list">
+        {items.map((i) => (
+          <li data-reveal>
+            <span class="chip" aria-hidden="true"><span class="material-symbols-outlined">{i.icon}</span></span>
+            <span>{i.label}</span>
+          </li>
+        ))}
+      </ul>
+
+      <p class="note apex-note" data-reveal><span class="material-symbols-outlined" aria-hidden="true">hub</span>{closing}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Seção clara (gray-50): alterna com o escuro de "Do kart ao automobilismo virtual" e com o de "Gestão técnica" */
+  .sp { background: var(--color-gray-50); color: var(--color-gray-900);
+    --scene-fg: var(--color-gray-900); --scene-fg-muted: var(--color-gray-600); --scene-line: var(--color-gray-200); }
+
+  /* Mesma distribuição de "Tudo o que o piloto precisa em um único lugar": título, textos e, abaixo, os tópicos em duas colunas, sem cartões nem linhas */
+  .copy { display: grid; gap: var(--spacing-md); align-content: start; }
+  .lead, .txt { margin: 0; font: var(--site-lead); max-width: 68ch; }
+  .lead { color: var(--scene-fg); }
+  .txt { color: var(--scene-fg-muted); }
+
+  .list { list-style: none; margin: var(--spacing-lg) 0 0; padding: 0; display: grid; gap: var(--spacing-md); grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .list { grid-template-columns: 1fr 1fr; column-gap: var(--spacing-xl); } }
+  .list li { display: flex; align-items: center; gap: var(--spacing-md); font: var(--text-body-m); }
+  .chip { flex: none; display: grid; place-items: center; width: var(--spacing-xl); height: var(--spacing-xl); border-radius: var(--radius-control);
+    background: color-mix(in oklab, var(--color-brand-500) 14%, transparent); color: var(--color-brand-700); }
+  .chip .material-symbols-outlined { font-size: var(--spacing-lg); }
+
+  /* Destaque do fim: fundo laranja-claro e barra laranja, discreto */
+  .note { margin: var(--spacing-lg) 0 0; max-width: 68ch; }
+</style>

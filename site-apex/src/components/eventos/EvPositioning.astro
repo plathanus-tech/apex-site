@@ -162,6 +162,9 @@ const lines = [
   .hub::before { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-500) 45%, transparent); pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) { .hub::before { animation: po-pulse 2.4s ease-out infinite; } }
   @keyframes po-flow { to { stroke-dashoffset: -12; } }
+  @keyframes po-flow-y { to { background-position: 0 12px; } }
+  @keyframes po-flow-xl { to { background-position: 12px 0; } }
+  @keyframes po-flow-xr { to { background-position: -12px 0; } }
   @keyframes po-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-brand-500) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 22px transparent; } }
   .lines { display: none; }
   .col { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing-sm); align-content: start; }
@@ -170,9 +173,38 @@ const lines = [
   .node .chip { background: color-mix(in oklab, var(--color-brand-500) 18%, transparent); color: var(--color-brand-400); }
   .node .chip { width: var(--spacing-xl); height: var(--spacing-xl); }
 
-  /* Celular: a plataforma no alto, ligada por uma linha aos públicos em duas colunas */
-  .hub::after { content: ''; position: absolute; left: 50%; top: 100%; width: 0; height: var(--spacing-lg); border-left: 2px dashed var(--color-brand-500); }
-  .hub { position: relative; order: -1; margin-bottom: var(--spacing-xs); }
+  /* Celular: a plataforma no alto e uma linha pontilhada que desce pelo meio e se ramifica até cada um dos seis públicos */
+  .hub::after { display: none; }
+  .hub { position: relative; order: -1; }
+  @media (max-width: 719px) {
+    .map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: var(--spacing-sm); column-gap: var(--spacing-lg); }
+    .hub { margin-bottom: calc(var(--spacing-lg) - var(--spacing-sm)); }
+    .col { display: contents; }
+    .left .node { grid-column: 1; } .right .node { grid-column: 2; }
+    .left .node:nth-child(1), .right .node:nth-child(1) { grid-row: 2; --r: 1; }
+    .left .node:nth-child(2), .right .node:nth-child(2) { grid-row: 3; --r: 2; }
+    .left .node:nth-child(3), .right .node:nth-child(3) { grid-row: 4; --r: 3; }
+    .node { position: relative; min-width: 0; }
+    /* tronco: do pé da plataforma até o centro da última linha de cartões; ramos curtos de cada cartão até o tronco */
+    .map::before { content: ''; position: absolute; left: 50%; margin-left: -1px; width: 2px; top: 132px; bottom: var(--trunk-end, 0); pointer-events: none;
+      background: repeating-linear-gradient(180deg, var(--color-brand-500) 0 6px, transparent 6px 12px); }
+    .node::after { content: ''; position: absolute; top: 50%; margin-top: -1px; height: 2px; width: calc(var(--spacing-lg) / 2); pointer-events: none; }
+    .left .node::after { left: 100%; background: repeating-linear-gradient(90deg, var(--color-brand-500) 0 6px, transparent 6px 12px); background-position: 0 0; }
+    .right .node::after { right: 100%; background: repeating-linear-gradient(90deg, var(--color-brand-500) 0 6px, transparent 6px 12px); }
+    @media (prefers-reduced-motion: no-preference) {
+      .map::before { animation: po-flow-y 1.4s linear infinite; }
+      .left .node::after { animation: po-flow-xl 1.4s linear infinite; }
+      .right .node::after { animation: po-flow-xr 1.4s linear infinite; }
+      /* a linha desce e chega em cada linha de cartões, um depois do outro, na primeira vez que o mapa aparece */
+      .map.is-anim::before { clip-path: inset(0 0 100% 0); transition: clip-path 1.5s linear; }
+      .map.is-anim .node::after { clip-path: inset(0 100% 0 0); transition: clip-path .25s ease-out calc(var(--r) * 0.5s - 0.05s); }
+      .map.is-anim .right .node::after { clip-path: inset(0 0 0 100%); }
+      .map.is-anim .node { opacity: .55; transition: opacity .4s ease calc(var(--r) * 0.5s + 0.1s); }
+      .map.go::before { clip-path: inset(0); }
+      .map.go .node::after, .map.go .right .node::after { clip-path: inset(0); }
+      .map.go .node { opacity: 1; }
+    }
+  }
 
   /* Desktop: a plataforma no centro, com conectores curvos até os seis públicos */
   @media (min-width: 720px) {
@@ -198,3 +230,20 @@ const lines = [
   .benefits .material-symbols-outlined { flex: none; color: var(--color-brand-400); font-size: var(--spacing-xl); }
   @media (min-width: 960px) { .benefits { grid-template-columns: repeat(4, 1fr); padding: var(--spacing-xl) var(--spacing-2xl); } }
 </style>
+
+<script>
+  // Mapa do ecossistema no celular: o tronco termina no centro da última linha de cartões e a linha chega a todos quando o mapa entra na tela
+  document.querySelectorAll<HTMLElement>('.po .map').forEach((map) => {
+    const fit = () => {
+      const last = map.querySelector<HTMLElement>('.left .node:last-child');
+      if (!last) return;
+      const m = map.getBoundingClientRect(), r = last.getBoundingClientRect();
+      map.style.setProperty('--trunk-end', `${Math.max(0, m.bottom - (r.top + r.height / 2))}px`);
+    };
+    fit();
+    addEventListener('resize', fit);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    map.classList.add('is-anim');
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { map.classList.add('go'); io.disconnect(); } }, { threshold: 0.5 }).observe(map);
+  });
+</script>
