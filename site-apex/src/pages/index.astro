@@ -10,6 +10,9 @@ import Modalities from '../components/Modalities.astro';
 import Proof from '../components/Proof.astro';
 import Network from '../components/Network.astro';
 import EvPricing from '../components/eventos/EvPricing.astro';
+import RvBlock from '../components/reservas/RvBlock.astro';
+import { solucoesSection } from '../data/reservas-secoes';
+import '../styles/reservas-sections.css';
 import Faq from '../components/Faq.astro';
 import { faqSampleHome } from '../data/faq';
 import FinalCta from '../components/FinalCta.astro';
@@ -28,6 +31,7 @@ import FinalCta from '../components/FinalCta.astro';
   <Proof />
   <Network />
   <EvPricing />
+  <RvBlock s={solucoesSection({ eventos: true, reservas: true }, 'operacoes')} />
   <Faq items={faqSampleHome} href="/perguntas-frequentes" />
   <FinalCta />
 </Base>

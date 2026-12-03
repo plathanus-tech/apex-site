@@ -15,6 +15,9 @@ import EvFederations from '../components/eventos/EvFederations.astro';
 import EvFeatures from '../components/eventos/EvFeatures.astro';
 import EvProof from '../components/eventos/EvProof.astro';
 import EvPricing from '../components/eventos/EvPricing.astro';
+import RvBlock from '../components/reservas/RvBlock.astro';
+import { solucoesSection } from '../data/reservas-secoes';
+import '../styles/reservas-sections.css';
 import EvCta from '../components/eventos/EvCta.astro';
 import Faq from '../components/Faq.astro';
 import { faqSampleEventos } from '../data/faq';
@@ -40,6 +43,7 @@ const INFO_VERSION: 'separada' | 'unificada' = 'unificada';
   {INFO_VERSION === 'separada' && <EvInfoShare />}
   <EvProof />
   <EvPricing />
+  <RvBlock s={solucoesSection({ reservas: true }, 'operacoes')} />
 
   <Faq items={faqSampleEventos} href="/perguntas-frequentes" titleId="ev-faq-title" />
 

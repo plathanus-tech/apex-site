@@ -325,24 +325,8 @@ export const rvSections: RvSection[] = [
       ],
     },
   },
-  // 15
-  {
-    id: 'solucoes', tone: 'dark', layout: 'stack',
-    title: 'Seu kartódromo tem diferentes operações. A Apex Hub tem soluções para elas.',
-    paragraphs: [
-      'Seja para organizar competições automobilísticas ou comercializar experiências de pilotagem, a Apex Hub oferece soluções especializadas para as diferentes atividades do seu estabelecimento.',
-      'Com o Apex Eventos, você gerencia campeonatos, inscrições, pontuações, resultados, fornecedores e processos técnicos e desportivos.',
-      'Com o Apex Reservas, você organiza sua operação diária, programa baterias, comercializa reservas, gerencia participantes e acompanha seus recebimentos.',
-    ],
-    visual: {
-      type: 'cards', cols: 2,
-      cards: [
-        { title: 'Apex Eventos', sub: 'Competições automobilísticas', icon: 'emoji_events', items: ['Campeonatos e etapas', 'Inscrições de pilotos', 'Pontuação e resultados', 'Gestão técnica e desportiva', 'Gestão de fornecedores'], link: { label: 'Conheça o Apex Eventos', href: '/eventos' } },
-        { title: 'Apex Reservas', sub: 'Operação diária e entretenimento', icon: 'calendar_month', items: ['Pistas, traçados e veículos', 'Programação de baterias', 'Reservas individuais e fechadas', 'Produtos e equipamentos', 'Gestão comercial e financeira'], },
-      ],
-    },
-    closing: 'Escolha a solução ideal para o seu negócio ou combine as duas para ampliar suas possibilidades de gestão.',
-  },
+  // 15: seção compartilhada com a Home e a página de Eventos (veja solucoesSection)
+  solucoesSection({ eventos: true }),
   // 16
   {
     id: 'depoimentos', tone: 'dark', bg: '800', layout: 'stack',
@@ -353,3 +337,27 @@ export const rvSections: RvSection[] = [
     visual: { type: 'slot', icon: 'format_quote', title: 'Depoimento', note: 'Depoimento de um gestor ou proprietário de kartódromo que usa o Apex Reservas, com nome, cargo e foto.' },
   },
 ];
+
+/**
+ * Seção "Seu kartódromo tem diferentes operações. A Apex Hub tem soluções para elas.", usada na Home, em Eventos e em Reservas.
+ * O parâmetro `links` diz quais cartões levam o botão "Conheça": em cada página fica de fora o cartão da própria página.
+ */
+export function solucoesSection(links: { eventos?: boolean; reservas?: boolean }, id = 'solucoes'): RvSection {
+  return {
+    id, tone: 'dark', layout: 'stack',
+    title: 'Seu kartódromo tem diferentes operações. A Apex Hub tem soluções para elas.',
+    paragraphs: [
+      'Seja para organizar competições automobilísticas ou comercializar experiências de pilotagem, a Apex Hub oferece soluções especializadas para as diferentes atividades do seu estabelecimento.',
+      'Com o Apex Eventos, você gerencia campeonatos, inscrições, pontuações, resultados, fornecedores e processos técnicos e desportivos.',
+      'Com o Apex Reservas, você organiza sua operação diária, programa baterias, comercializa reservas, gerencia participantes e acompanha seus recebimentos.',
+    ],
+    visual: {
+      type: 'cards', cols: 2,
+      cards: [
+        { title: 'Apex Eventos', sub: 'Competições automobilísticas', icon: 'emoji_events', items: ['Campeonatos e etapas', 'Inscrições de pilotos', 'Pontuação e resultados', 'Gestão técnica e desportiva', 'Gestão de fornecedores'], link: links.eventos ? { label: 'Conheça o Apex Eventos', href: '/eventos' } : undefined },
+        { title: 'Apex Reservas', sub: 'Operação diária e entretenimento', icon: 'calendar_month', items: ['Pistas, traçados e veículos', 'Programação de baterias', 'Reservas individuais e fechadas', 'Produtos e equipamentos', 'Gestão comercial e financeira'], link: links.reservas ? { label: 'Conheça o Apex Reservas', href: '/reservas' } : undefined },
+      ],
+    },
+    closing: 'Escolha a solução ideal para o seu negócio ou combine as duas para ampliar suas possibilidades de gestão.',
+  };
+}
