@@ -74,7 +74,7 @@ export const rvSections: RvSection[] = [
           listTitle: 'Gestão de pistas', items: ['Cadastro de múltiplas pistas em um mesmo estabelecimento', 'Configuração de diferentes traçados para cada pista', 'Organização das pistas disponíveis para cada experiência'] },
         { title: 'Diferentes traçados', texts: ['Configure diferentes experiências em uma mesma pista.'], image: 'pista-tracados', alt: 'Vista aérea de uma pista de kart com um traçado cheio de curvas',
           listTitle: 'Flexibilidade operacional', items: ['Combinação de pistas, traçados e veículos', 'Configuração de diferentes experiências de pilotagem', 'Organização dos recursos disponíveis para a programação das baterias'] },
-        { title: 'Tipos de veículos', texts: ['Karts infantis, adultos e diferentes motorizações.'], image: 'pista-veiculos', alt: 'Fileiras de karts de diferentes tipos alinhados nos boxes',
+        { title: 'Tipos de veículos', texts: ['Karts infantis, adultos e diferentes motorizações.'], image: 'pista-veiculos', alt: 'Karts infantis e adultos de várias motorizações alinhados em kartódromo indoor',
           listTitle: 'Gestão de veículos', items: ['Cadastro de diferentes tipos de karts e veículos', 'Diferenciação entre karts infantis e adultos', 'Configuração de diferentes motorizações', 'Organização dos veículos por tipo de experiência'] },
       ],
     },
@@ -163,7 +163,7 @@ export const rvSections: RvSection[] = [
       'Organização antecipada dos participantes',
     ],
     closing: 'Tenha uma visão clara da sua operação diária, reduza controles manuais e prepare sua equipe para receber os clientes de forma mais organizada.',
-    visual: { type: 'drill', agenda: '/images/rv-agenda-hero.webp', corrida: '/images/reservas/detalhe-corrida.webp', reserva: '/images/reservas/detalhe-reserva.webp', alt: 'Demonstração do Apex Reservas: na agenda do mês, o clique em um horário abre o detalhe da corrida, com o resumo e a lista de reservas, e o clique em uma reserva abre o detalhe dela, com responsável, pagamento e participantes' },
+    visual: { type: 'drill', agenda: '/images/rv-agenda-hero.webp', corrida: '/images/reservas/detalhe-corrida.webp', reserva: '/images/reservas/detalhe-reserva.webp', alt: 'Agenda de reservas do Apex Reservas com calendário do mês, detalhe da corrida e detalhe da reserva' },
   },
   // 8
   {
@@ -175,7 +175,7 @@ export const rvSections: RvSection[] = [
     ],
     visual: {
       type: 'hotspots', src: '/images/reservas/venda-produtos.webp', width: 900, height: 1125,
-      alt: 'Piloto de macacão vermelho, luvas e balaclava preta em um boxe de kartódromo',
+      alt: 'Piloto de macacão vermelho: locação de macacão e luvas e venda de balaclava no kartódromo',
       spots: [
         { label: 'Venda de balaclava', x: 53, y: 13, side: 'right' },
         { label: 'Locação de macacão', x: 50, y: 40, side: 'right' },
@@ -226,7 +226,7 @@ export const rvSections: RvSection[] = [
       'Redução da necessidade de comunicações manuais',
     ],
     closing: 'Proporcione mais segurança, organização e clareza aos clientes desde o momento da reserva até sua chegada ao kartódromo.',
-    visual: { type: 'email', from: 'Veloz.Race', subject: 'Reserva confirmada: 12 de março, 14:50', time: '12 mar, 10:42', src: '/images/reservas/confirmacao-reserva.webp', width: 992, height: 1202, alt: 'Tela de reserva confirmada com o resumo da reserva (data, pista, traçado, duração e participantes) e as instruções para os participantes' },
+    visual: { type: 'email', from: 'Veloz.Race', subject: 'Reserva confirmada: 12 de março, 14:50', time: '12 mar, 10:42', src: '/images/reservas/confirmacao-reserva.webp', width: 992, height: 1202, alt: 'Confirmação de reserva de kart por e-mail com data, pista, traçado e instruções para os participantes' },
   },
   // 11
   {

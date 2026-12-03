@@ -69,7 +69,7 @@ export const payment = {
     'Flexibilidade para absorver ou repassar as taxas aos participantes',
   ],
   // Captura real do painel financeiro (public/images/painel-financeiro-evento.webp). Se `image.src` for null, volta a aparecer o espaço reservado com `imageNote`
-  image: { src: '/images/painel-financeiro-evento.webp' as string | null, width: 1542, height: 857, alt: 'Painel financeiro do Apex: cartões com o valor disponível para resgate (com o botão Resgatar), o valor a receber e o resgatado no mês, a conta de destino dos resgates e o extrato por mês' },
+  image: { src: '/images/painel-financeiro-evento.webp' as string | null, width: 1542, height: 857, alt: 'Painel financeiro do Apex Eventos: valores a resgatar e a receber, conta de destino dos resgates e abas de extrato e resgates' },
   imageNote: 'Captura real do painel financeiro, evidenciando os valores vendidos, a receber, disponíveis e resgatados, além da ação de solicitação de resgate.',
 };
 
@@ -97,9 +97,9 @@ export const proof = {
   title: 'Eventos reais. Experiências que já passaram pelo Apex',
   // Banners de eventos que já passaram pelo Apex
   banners: [
-    { id: 'cbc-2k24', name: 'Copa Beto Carrero 2K24' },
+    { id: 'cbc-2k24', name: 'Campeonato Beto Carrero 2024' },
     { id: 'cbc-2025', name: 'Copa Beto Carrero 2025' },
-    { id: 'catarinense-2024', name: 'Campeonato Catarinense de Kart 2024' },
+    { id: 'catarinense-2024', name: 'Catarinense de Kart 2024' },
     { id: 'gaucho-2026', name: 'Campeonato Gaúcho de Kart 2026' },
     { id: 'pato-branco-2026', name: 'Copa Pato Branquense 2026, 1ª etapa' },
   ],
